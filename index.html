@@ -145,6 +145,42 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @keyframes blink{50%{opacity:.25}}
 .chatbtn{justify-self:start;background:var(--celeste-soft);color:var(--celeste);border:0;border-radius:999px;padding:6px 12px;font-weight:800;font-size:14px;margin-top:4px}
 .stop:nth-of-type(even) .chatbtn{justify-self:end}
+/* today card, action tiles, parts, stickers, mic, chips */
+.today{display:flex;align-items:center;gap:14px;background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:12px 16px;margin-top:6px}
+.today b{font-family:var(--display);font-size:20px;display:block}
+.today small{color:var(--muted);font-weight:700}
+.ring{width:58px;height:58px;flex:none}
+.actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+@media (max-width:620px){.actions{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.act{background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:12px;text-align:left;display:grid;gap:2px;align-content:start;box-shadow:0 4px 0 var(--shadow);min-width:0}
+.act:active{transform:translateY(3px);box-shadow:0 1px 0 var(--shadow)}
+.act b{font-family:var(--display);font-size:17px}
+.act small{color:var(--muted);font-weight:700;font-size:13px}
+.act .big{font-size:28px;line-height:1.1}
+.act svg{width:34px;height:34px}
+.act.robi{background:var(--celeste-soft);border-color:var(--celeste);box-shadow:0 4px 0 var(--celeste)}
+.badge{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:999px;background:var(--bad);color:#fff;font-size:13px;padding:0 6px;vertical-align:2px}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.stop:nth-of-type(even) .pills{justify-content:flex-end}
+.pill{border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 10px;font-weight:800;font-size:13px;color:var(--ink)}
+.pill span{color:var(--muted);letter-spacing:1px}
+.pill.got{border-color:var(--sun)}.pill.got span{color:var(--sun)}
+.steps{font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums;font-size:14px}
+.album{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;padding-bottom:20px}
+.sticker{background:var(--surface);border:2px dashed var(--line);border-radius:20px;padding:14px 10px;display:grid;justify-items:center;gap:4px;text-align:center;opacity:.75}
+.sticker .e{font-size:44px;filter:grayscale(1)}
+.sticker b{font-family:var(--display);font-size:16px}
+.sticker small{color:var(--muted);font-weight:700;font-size:12px;line-height:1.3}
+.sticker.got{border-style:solid;border-color:var(--sun);opacity:1;box-shadow:0 4px 0 var(--sun)}
+.sticker.got .e{filter:none}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);font-weight:800;padding:12px 18px;border-radius:14px;z-index:40;max-width:calc(100% - 32px);text-align:center;animation:toastin .25s ease-out}
+@keyframes toastin{from{opacity:0;transform:translate(-50%,10px)}}
+.mic{width:96px;height:96px;border-radius:50%;border:0;background:var(--bad);color:#fff;font-size:40px;box-shadow:0 6px 0 color-mix(in srgb,var(--bad) 60%,#000)}
+.mic.small{width:52px;height:52px;font-size:22px;border-radius:14px;flex:none;box-shadow:0 4px 0 color-mix(in srgb,var(--bad) 60%,#000)}
+.mic.on{animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.chipbtn{flex:none;border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 12px;font-weight:800;font-size:15px;color:var(--ink)}
 .newword{display:inline-block;background:var(--sun);color:var(--sun-ink);font-size:13px;font-weight:800;border-radius:8px;padding:3px 8px;letter-spacing:.06em;text-transform:uppercase}
 
 /* bottom check bar */
@@ -305,15 +341,92 @@ const CHATS={
   end:["¡Genial! Nos vemos, beso 👋","Great! See you, kisses."]}
 };
 
+/* ---------- Part 2 of each stop: more words, more sentences, one more Uruguay fact ---------- */
+const PART2={
+ hola:{tip2:"Uruguayans greet friends, and even new people, with <span class='es'>one kiss on the right cheek</span>.",
+  words2:[["¿cómo andás?","how are you doing?"],["más o menos","so-so"],["re bien","really good"],["¿qué tal?","how's it going?"],["hasta mañana","see you tomorrow"],["hasta luego","see you later"],["perdón","sorry, excuse me"],["con permiso","excuse me (to pass)"]],
+  sentences2:[["Estoy re bien, ¿y vos?","I'm really good, and you?"],["Más o menos, bo","So-so, mate"],["Perdón, ¿qué hora es?","Excuse me, what time is it?"],["Hasta luego, gracias","See you later, thanks"]]},
+ yo:{tip2:"High school in Uruguay is <span class='es'>el liceo</span>. Primary school kids wear a white coat called a <span class='es'>túnica</span> with a big blue bow.",
+  words2:[["mi mamá","my mum"],["mi papá","my dad"],["mis abuelos","my grandparents"],["el liceo","high school"],["el cumpleaños","the birthday"],["vivo en","I live in"],["hablo","I speak"],["un poco","a little"]],
+  sentences2:[["Vivo en Pakistán con mi familia","I live in Pakistan with my family"],["Hablo inglés y un poco de español","I speak English and a little Spanish"],["Mi papá vive en Uruguay","My dad lives in Uruguay"],["Voy al liceo","I go to high school"]]},
+ vos:{tip2:"Commands with vos are short and stressed at the end: <span class='es'>mirá</span> (look), <span class='es'>vení</span> (come), <span class='es'>decime</span> (tell me).",
+  words2:[["vos vas","you go"],["vos venís","you come"],["vos sabés","you know"],["vos hacés","you do"],["¡mirá!","look!"],["¡vení!","come here!"],["¡decime!","tell me!"],["¿sabés?","do you know?"]],
+  sentences2:[["¿Vos sabés dónde queda?","Do you know where it is?"],["¡Mirá, el bondi!","Look, the bus!"],["Vení a mi casa","Come to my house"],["¿Qué hacés el sábado?","What are you doing on Saturday?"]]},
+ mate:{tip2:"When it rains, Uruguayans make <span class='es'>tortas fritas</span>, fried dough cakes, and eat them with mate.",
+  words2:[["la yerba","the mate leaves"],["la bombilla","the metal straw"],["el desayuno","breakfast"],["la merienda","afternoon snack"],["la cena","dinner"],["tengo hambre","I'm hungry"],["rico","tasty"],["la torta frita","the fried dough cake"]],
+  sentences2:[["Tengo hambre, ¿vamos a comer?","I'm hungry, shall we go and eat?"],["La torta frita está re rica","The torta frita is really tasty"],["Tomamos mate en la merienda","We drink mate at snack time"],["Pasame el termo, por favor","Pass me the thermos, please"]]},
+ bondi:{tip2:"In Montevideo you pay the bus with an <span class='es'>STM</span> card. Giving your seat to older people is expected.",
+  words2:[["el chofer","the driver"],["la tarjeta","the card"],["el asiento","the seat"],["lejos","far"],["cerca","near"],["la esquina","the corner"],["la calle","the street"],["el centro","downtown"]],
+  sentences2:[["¿Queda lejos el centro?","Is downtown far?"],["Me bajo en la esquina","I'm getting off at the corner"],["Está cerca, a dos cuadras","It's close, two blocks away"],["Sentate en este asiento","Sit in this seat"]]},
+ compras:{tip2:"In Uruguay a T-shirt is a <span class='es'>remera</span> and clothing size is <span class='es'>el talle</span>.",
+  words2:[["la remera","the T-shirt"],["el talle","the size"],["¿me lo puedo probar?","can I try it on?"],["el probador","the fitting room"],["está en oferta","it's on sale"],["el vuelto","the change"],["con tarjeta","by card"],["en efectivo","in cash"]],
+  sentences2:[["¿Tenés esta remera en otro talle?","Do you have this T-shirt in another size?"],["¿Me lo puedo probar?","Can I try it on?"],["Pago en efectivo","I'll pay in cash"],["Acá tenés el vuelto","Here's your change"]]},
+ planes:{tip2:"Uruguayans call a mall a <span class='es'>shopping</span>. Montevideo Shopping, the first one, opened in 1985.",
+  words2:[["el cine","the cinema"],["el shopping","the mall"],["el lunes","Monday"],["el sábado","Saturday"],["el domingo","Sunday"],["temprano","early"],["tarde","late"],["¿te pinta?","are you up for it?"]],
+  sentences2:[["¿Te pinta ir al cine el sábado?","Are you up for the cinema on Saturday?"],["Nos vemos en el shopping","See you at the mall"],["El domingo me levanto tarde","On Sunday I get up late"],["Mañana tengo que ir temprano","Tomorrow I have to go early"]]},
+ amigos:{tip2:"<span class='es'>¡Pah!</span> is the most Uruguayan word there is. Say it when something surprises you.",
+  words2:[["bárbaro","great"],["¡qué lindo!","how lovely!"],["¡pah!","wow!"],["un montón","loads"],["¡qué suerte!","how lucky!"],["capaz","maybe"],["obvio","obviously"],["los deberes","homework"]],
+  sentences2:[["¡Pah, qué lindo!","Wow, how lovely!"],["Capaz que voy mañana","Maybe I'll go tomorrow"],["Tengo un montón de deberes","I have loads of homework"],["Obvio que sí","Obviously yes"]]},
+ futbol:{tip2:"Uruguay hosted and won the first World Cup in 1930, at the Estadio Centenario in Montevideo. The team is called <span class='es'>la Celeste</span>.",
+  words2:[["la cancha","the pitch"],["el estadio","the stadium"],["la camiseta","the team shirt"],["el empate","the draw"],["la Celeste","Uruguay's national team"],["el campeón","the champion"],["la tribuna","the stands"],["el arco","the goal frame"]],
+  sentences2:[["Vamos al estadio Centenario","Let's go to the Centenario stadium"],["¡Vamos la Celeste!","Come on Uruguay!"],["Fue un empate","It was a draw"],["Uruguay ganó el primer Mundial","Uruguay won the first World Cup"]]},
+ mensajes:{tip2:"Uruguayans love voice notes. <span class='es'>Te mando un audio</span> means I'll send you a voice message.",
+  words2:[["bss","kisses"],["dsp","later"],["tmb","also"],["mil gracias","thanks a lot"],["¿me llamás?","will you call me?"],["el audio","the voice message"],["te mando","I'll send you"],["sin batería","out of battery"]],
+  sentences2:[["Te mando un audio dsp","I'll send you a voice message later"],["Estoy sin batería","My battery is dead"],["Yo tmb, bss","Me too, kisses"],["Mil gracias, nos hablamos","Thanks a lot, talk later"]]}
+};
+COURSE.forEach(c=>Object.assign(c,PART2[c.id]));
+const ALLWORDS=COURSE.flatMap(c=>[...c.words,...c.words2]);
+
 /* ---------- Storage (per device, per learner) ---------- */
 const KEY="bondi-spanish-v1";
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||null}catch(e){return null}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
-const blankLearner=n=>({name:n,xp:0,streak:0,last:null,done:{}});
-let state=load()||{learners:[blankLearner("Rueda"),blankLearner("Dua")],active:null};
-state.learners.forEach(l=>{if(l.name==="Player 2") l.name="Dua"; l.chats=l.chats||{}});
+const blankLearner=n=>({name:n,xp:0,streak:0,last:null,parts:{},chats:{},weak:{},stickers:{},daily:{d:null,xp:0},best:{rapido:0},robiMsgs:0,goalHits:0,reviews:0});
+let state=load()||{learners:[blankLearner("Ruwaida"),blankLearner("Dua")],active:null};
+state.learners.forEach(l=>{
+  if(l.name==="Player 2") l.name="Dua";
+  if(l.name==="Rueda") l.name="Ruwaida";
+  const b=blankLearner(l.name); for(const k in b) if(l[k]===undefined) l[k]=b[k];
+  if(l.done){for(const id in l.done) l.parts[id]=Object.assign({1:l.done[id]},l.parts[id]); delete l.done}
+});
+save();
 const today=()=>new Date().toLocaleDateString("en-CA");
+const addDays=(n)=>{const d=new Date(); d.setDate(d.getDate()+n); return d.toLocaleDateString("en-CA")};
 function streakOf(L){ if(!L.last) return 0; const d=(new Date(today())-new Date(L.last))/864e5; return d<=1?L.streak:0 }
+const GOAL=30;
+const dailyXP=p=>p.daily.d===today()?p.daily.xp:0;
+const stopDone=(p,id)=>!!(p.parts[id]&&p.parts[id][1]&&p.parts[id][2]);
+const stopStars=(p,id)=>stopDone(p,id)?Math.min(p.parts[id][1],p.parts[id][2]):0;
+const doneCount=p=>COURSE.filter(c=>stopDone(p,c.id)).length;
+const dueWeak=p=>Object.entries(p.weak).filter(([es,w])=>w.due<=today());
+/* Every XP gain goes through here: streak, daily goal and stickers stay in step. */
+function addXP(p,n){
+  const t=today(); if(p.last!==t){p.streak=streakOf(p)+1; p.last=t}
+  const before=dailyXP(p); p.daily={d:t,xp:before+n}; p.xp+=n;
+  if(before<GOAL&&before+n>=GOAL){p.goalHits++; setTimeout(()=>toast("🎯 Daily goal reached! ¡Bien ahí!"),400)}
+  save(); checkStickers(p);
+}
+function addWeak(p,w){p.weak[w[0]]={en:w[1],due:today(),box:0}; save()}
+function promoteWeak(p,es){const w=p.weak[es]; if(!w) return; w.box++; if(w.box>3) delete p.weak[es]; else w.due=addDays([1,3,7][w.box-1]); save()}
+
+/* ---------- Stickers ---------- */
+const STICKERS=[
+ ...[["hola","👋","¡Hola, bo!"],["yo","🙋","Me presento"],["vos","🗣️","Vos sos"],["mate","🧉","El mate"],["bondi","🚌","El bondi"],["compras","👟","Championes"],["planes","🏖️","La playa"],["amigos","😎","¡Pah!"],["futbol","⚽","La Celeste"],["mensajes","📱","El audio"]]
+   .map(([id,e,n])=>({id:"stop-"+id,e,n,how:"Finish both parts of "+COURSE.find(c=>c.id===id).title,test:p=>stopDone(p,id)})),
+ {id:"streak3",e:"🔥",n:"Racha de 3",how:"Learn 3 days in a row",test:p=>p.streak>=3},
+ {id:"streak7",e:"🌞",n:"Sol de Mayo",how:"Learn 7 days in a row",test:p=>p.streak>=7},
+ {id:"goal",e:"🎯",n:"Meta del día",how:"Reach your daily goal",test:p=>p.goalHits>=1},
+ {id:"robi",e:"🤖",n:"Amiga de Robi",how:"Send Robi 15 messages",test:p=>p.robiMsgs>=15},
+ {id:"rapido",e:"⚡",n:"¡Rápido!",how:"Score 15 in ¡Rápido!",test:p=>p.best.rapido>=15},
+ {id:"repaso",e:"🔁",n:"Repaso",how:"Finish a review",test:p=>p.reviews>=1},
+ {id:"xp500",e:"💎",n:"500 XP",how:"Earn 500 XP",test:p=>p.xp>=500},
+ {id:"all",e:"🏆",n:"Toda la ruta",how:"Finish all 10 stops",test:p=>doneCount(p)===10}
+];
+function checkStickers(p){
+  const fresh=STICKERS.filter(s=>!p.stickers[s.id]&&s.test(p));
+  fresh.forEach(s=>p.stickers[s.id]=today()); if(fresh.length){save(); fresh.forEach((s,k)=>setTimeout(()=>toast(`New sticker! ${s.e} ${s.n}`),900+k*1800))}
+}
+function toast(t){const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
 
 /* ---------- Speech (Spanish voice; prefers Uruguay, then Argentina, then Latin America) ---------- */
 let voice=null;
@@ -332,7 +445,7 @@ function speak(text,slow){
     clearTimeout(speakTimer);
     const busy=ss.speaking||ss.pending; if(busy) ss.cancel();
     ss.resume();
-    const u=new SpeechSynthesisUtterance(text.replace(/\p{Extended_Pictographic}/gu,"").replace(/\bxq\b/g,"porque").replace(/\btqm\b/g,"te quiero mucho"));
+    const u=new SpeechSynthesisUtterance(text.replace(/\p{Extended_Pictographic}/gu,"").replace(/\bxq\b/g,"porque").replace(/\btqm\b/g,"te quiero mucho").replace(/\bbss\b/g,"besos").replace(/\bdsp\b/g,"después").replace(/\btmb\b/g,"también"));
     if(voice){u.voice=voice; u.lang=voice.lang} else u.lang="es-ES";
     u.rate=slow?.6:.9; u.onend=u.onerror=()=>{if(liveUtterance===u) liveUtterance=null};
     liveUtterance=u;
@@ -375,11 +488,11 @@ const L=()=>state.learners[state.active];
 function home(){
   state.active=null; save();
   app.innerHTML=`<div class="hero">${SUN}<div class="logo">Bondi<br><span>Spanish</span></div>
-   <p class="muted" style="margin:0;font-weight:700;font-size:19px">Spanish the way Uruguay speaks it. Ten stops, from <span class="es">¡hola!</span> to texting like a local.</p></div>
+   <p class="muted" style="margin:0;font-weight:700;font-size:19px">Spanish the way Uruguay speaks it. Ten stops, from <span class="es">¡hola!</span> to texting like a local, plus Robi to chat with.</p></div>
    <h3 style="margin-top:8px">Who's learning?</h3>
    <div class="profiles">${state.learners.map((p,i)=>`<div class="profile" role="button" tabindex="0" data-i="${i}">
      <span class="name">${esc(p.name)}</span>
-     <span class="stats"><span>🔥 ${streakOf(p)} day${streakOf(p)===1?"":"s"}</span><span>⚡ ${p.xp} XP</span><span>🚏 ${Object.keys(p.done).length}/10</span></span>
+     <span class="stats"><span>🔥 ${streakOf(p)} day${streakOf(p)===1?"":"s"}</span><span>⚡ ${p.xp} XP</span><span>🚏 ${doneCount(p)}/10</span></span>
      <button class="ghost rename" data-r="${i}">Change name</button></div>`).join("")}</div>
    <p class="note">Progress is saved on this device. Turn the sound on to hear the Spanish.</p>
    <div style="display:grid;justify-items:center;gap:8px"><button class="ghost" id="sndtest">🔊 Test sound</button><p class="note" id="sndout" style="margin:0" aria-live="polite"></p></div>`;
@@ -398,26 +511,38 @@ function renameView(i){
   $("#ok").onclick=()=>{const v=$("#nm").value.trim(); if(v){state.learners[i].name=v; save()} home()};
   $("#cancel").onclick=home;
 }
-
+function ring(v,max){const r=26,C=2*Math.PI*r,f=Math.min(v/max,1);
+  return `<svg class="ring" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="${r}" fill="none" stroke="var(--line)" stroke-width="8"/><circle cx="32" cy="32" r="${r}" fill="none" stroke="${f>=1?"var(--good)":"var(--sun)"}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C*f} ${C}" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="var(--ink)">${f>=1?"✓":Math.round(f*100)+"%"}</text></svg>`}
+const starStr=n=>n?"★".repeat(n)+"☆".repeat(3-n):"☆☆☆";
 function route(){
-  const p=L(); const doneN=Object.keys(p.done).length;
-  const current=COURSE.findIndex(c=>!p.done[c.id]);
+  const p=L(); checkStickers(p);
+  const current=COURSE.findIndex(c=>!stopDone(p,c.id)); const due=dueWeak(p).length; const dx=dailyXP(p);
+  const nSt=Object.keys(p.stickers).length;
   app.innerHTML=`<div class="top"><button class="ghost" id="back" aria-label="Switch learner">‹ ${esc(p.name)}</button><span class="spacer"></span>
     <span class="chip fire">🔥 ${streakOf(p)}</span><span class="chip xp">⚡ ${p.xp}</span></div>
-   <div style="display:grid;gap:4px;padding-block:6px 4px"><span class="prompt-kind">Línea 1 · Montevideo</span><h2 style="font-size:28px">Your route: ${doneN} of 10 stops</h2></div>
+   <div class="today">${ring(dx,GOAL)}<div style="min-width:0"><b>Daily goal</b><small>${Math.min(dx,GOAL)} of ${GOAL} XP today${dx>=GOAL?" · ¡Bien ahí!":""}</small></div></div>
+   <div class="actions">
+     <button class="act robi" id="talk">${ROBI}<b>Talk to Robi</b><small>Chat in Spanish or English</small></button>
+     <button class="act" id="rev"><span class="big">🔁</span><b>Repaso${due?` <span class="badge">${due}</span>`:""}</b><small>${due?"Words to review":"Nothing due"}</small></button>
+     <button class="act" id="fast"><span class="big">⚡</span><b>¡Rápido!</b><small>Best: ${p.best.rapido}</small></button>
+     <button class="act" id="stk"><span class="big">🏅</span><b>Stickers</b><small>${nSt} of ${STICKERS.length}</small></button>
+   </div>
+   <div style="display:grid;gap:4px;padding-block:18px 4px"><span class="prompt-kind">Línea 1 · Montevideo</span><h2 style="font-size:28px">Your route: ${doneCount(p)} of 10 stops</h2></div>
    <div class="route" id="route">${COURSE.map((c,i)=>{
-     const done=!!p.done[c.id], locked=false, cur=i===current;
-     const stars=done?"★".repeat(p.done[c.id])+"☆".repeat(3-p.done[c.id]):"";
-     return `<div class="stop ${done?"done":""} ${locked?"locked":""} ${cur?"current":""}">
+     const done=stopDone(p,c.id), cur=i===current, pt=p.parts[c.id]||{};
+     return `<div class="stop ${done?"done":""} ${cur?"current":""}">
        ${cur?'<span class="bus" aria-hidden="true">🚌</span>':""}
-       <button class="disc" data-i="${i}" ${locked?"disabled":""} aria-label="${esc(c.title)}${locked?" (locked)":""}">${locked?"🔒":i+1}</button>
-       <span class="label"><small>Parada ${i+1} · ${c.sub}</small><b>${c.title}</b>${stars?`<span class="crowns">${stars}</span>`:""}<button class="chatbtn" data-c="${i}">💬 Chat with Robi${p.chats[c.id]?" ✓":""}</button></span></div>`}).join("")}</div>
-   ${current===-1?'<p class="note">You finished the whole route. ¡Bien ahí! Replay any stop to keep your streak going.</p>':""}`;
-  $("#back").onclick=home;
-  app.querySelectorAll(".disc:not([disabled])").forEach(b=>b.onclick=()=>startLesson(+b.dataset.i));
+       <button class="disc" data-i="${i}" aria-label="${esc(c.title)}">${done?"★":i+1}</button>
+       <span class="label"><small>Parada ${i+1} · ${c.sub}</small><b>${c.title}</b>
+         <span class="pills"><button class="pill ${pt[1]?"got":""}" data-i="${i}" data-p="1">Part 1 <span>${starStr(pt[1])}</span></button><button class="pill ${pt[2]?"got":""}" data-i="${i}" data-p="2">Part 2 <span>${starStr(pt[2])}</span></button></span>
+         <button class="chatbtn" data-c="${i}">💬 Chat with Robi${p.chats[c.id]?" ✓":""}</button></span></div>`}).join("")}</div>
+   ${current===-1?'<p class="note">You finished the whole route. ¡Bien ahí! Replay any stop, or keep chatting with Robi.</p>':""}`;
+  $("#back").onclick=home; $("#talk").onclick=startTalk; $("#rev").onclick=startReview; $("#fast").onclick=startRapido; $("#stk").onclick=stickersView;
+  app.querySelectorAll(".disc").forEach(b=>b.onclick=()=>{const c=COURSE[+b.dataset.i],pt=p.parts[c.id]||{}; startLesson(+b.dataset.i,pt[1]&&!pt[2]?2:1)});
+  app.querySelectorAll(".pill").forEach(b=>b.onclick=()=>startLesson(+b.dataset.i,+b.dataset.p));
   app.querySelectorAll(".chatbtn").forEach(b=>b.onclick=()=>startChat(+b.dataset.c));
   drawRoad();
-  const curEl=app.querySelector(".stop.current"); if(curEl) curEl.scrollIntoView({block:"center"});
+  const curEl=app.querySelector(".stop.current"); if(curEl&&doneCount(p)>0) curEl.scrollIntoView({block:"center"});
 }
 function drawRoad(){
   const r=$("#route"); if(!r) return; const box=r.getBoundingClientRect();
@@ -426,43 +551,72 @@ function drawRoad(){
   r.insertAdjacentHTML("afterbegin",`<svg class="road" viewBox="0 0 ${box.width} ${box.height}" preserveAspectRatio="none"><path d="${dpath}" fill="none" stroke="var(--line)" stroke-width="14" stroke-linecap="round"/><path d="${dpath}" fill="none" stroke="var(--surface)" stroke-width="3" stroke-dasharray="10 12"/></svg>`);
 }
 window.addEventListener("resize",()=>{const r=$("#route"); if(r){r.querySelector("svg.road")?.remove(); drawRoad()}});
+function stickersView(){
+  const p=L();
+  app.innerHTML=`<div class="lessonbar"><button class="ghost" id="quit" aria-label="Back">‹ Back</button><h2 style="font-size:26px">Your stickers</h2></div>
+   <p class="muted" style="margin:0 0 14px;font-weight:700">${Object.keys(p.stickers).length} of ${STICKERS.length} collected. Tap a grey one to see how to get it.</p>
+   <div class="album">${STICKERS.map(s=>{const got=p.stickers[s.id];return `<button class="sticker ${got?"got":""}" data-how="${esc(s.how)}"><span class="e">${got?s.e:"❔"}</span><b>${esc(s.n)}</b><small>${got?"Got it!":esc(s.how)}</small></button>`}).join("")}</div>`;
+  $("#quit").onclick=route;
+  app.querySelectorAll(".sticker:not(.got)").forEach(b=>b.onclick=()=>toast(b.dataset.how));
+}
+
+/* ---------- Speech recognition (where the browser allows it) ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function listenOnce(lang,onAlts,onFail){
+  if(!SR){onFail("unsupported");return null}
+  try{const r=new SR(); r.lang=lang; r.interimResults=false; r.maxAlternatives=4; let got=false;
+    r.onresult=e=>{got=true; onAlts([...e.results[0]].map(a=>a.transcript))};
+    r.onerror=e=>{got=true; onFail(e.error||"error")};
+    r.onend=()=>{if(!got) onFail("no-speech")};
+    r.start(); return r}catch(e){onFail("error"); return null}
+}
+const micMsg=code=>code==="not-allowed"||code==="service-not-allowed"?"The microphone is blocked. Allow it in Settings › Safari › Microphone, or skip this one.":code==="unsupported"?"This device can't listen here. Skip this one.":code==="no-speech"?"I didn't hear anything. Tap the mic and try again.":"The mic didn't work that time. Try again or skip.";
 
 /* ---------- Lesson engine ---------- */
 let S=null;
-function buildSteps(c){
-  const steps=[{t:"tip"}]; const ws=shuffle(c.words); const kinds=["meaning","listen","reverse"];
-  ws.slice(0,7).forEach((w,i)=>{steps.push({t:kinds[i%3],w}); if(i===3) steps.push({t:"match"})});
-  shuffle(c.sentences).slice(0,3).forEach((s,i)=>steps.push({t:i===1?"listenbuild":"build",s}));
-  const shortW=c.words.filter(w=>w[0].length<=14); steps.push({t:"type",w:shortW[Math.random()*shortW.length|0]});
+function buildSteps(words,sentences,part){
+  const steps=[{t:"tip"}]; const kinds=["meaning","listen","reverse"];
+  shuffle(words).forEach((w,i)=>{steps.push({t:kinds[i%3],w}); if(i===3||i===7) steps.push({t:"match"})});
+  shuffle(sentences).forEach((s,i)=>steps.push({t:i%2?"listenbuild":"build",s}));
+  const shortW=shuffle(words.filter(w=>w[0].length<=16)); shortW.slice(0,2).forEach(w=>steps.push({t:"type",w}));
+  if(SR) steps.push({t:"speak",s:sentences[Math.random()*sentences.length|0]});
   return steps;
 }
-function startLesson(i){
-  const c=COURSE[i]; S={i,c,steps:buildSteps(c),pos:0,right:0,wrong:0,combo:0,best:0,retry:new Set()};
+function startLesson(i,part){
+  part=part||1; const c=COURSE[i]; const words=part===1?c.words:c.words2, sentences=part===1?c.sentences:c.sentences2;
+  S={i,c,part,mode:"lesson",words,pool:[...c.words,...c.words2],steps:buildSteps(words,sentences,part),pos:0,right:0,wrong:0,combo:0,best:0,retry:new Set()};
+  step();
+}
+function startReview(){
+  const p=L(); const due=shuffle(dueWeak(p)).slice(0,12);
+  if(!due.length){toast("Nothing to review today. ¡Bien ahí!");return}
+  const kinds=["reverse","meaning","listen","type"];
+  S={i:-1,c:{id:"repaso",title:"Repaso"},part:0,mode:"review",words:ALLWORDS,pool:ALLWORDS,steps:due.map(([es,w],k)=>({t:kinds[k%4],w:[es,w.en]})),pos:0,right:0,wrong:0,combo:0,best:0,retry:new Set()};
   step();
 }
 function shell(inner,canCheck){
   const pct=Math.round(S.pos/S.steps.length*100);
-  app.innerHTML=`<div class="lessonbar"><button class="ghost" id="quit" aria-label="Quit lesson">✕</button><div class="progress"><i style="width:${pct}%"></i></div></div>
+  app.innerHTML=`<div class="lessonbar"><button class="ghost" id="quit" aria-label="Quit lesson">✕</button><div class="progress"><i style="width:${pct}%"></i></div><span class="steps">${Math.min(S.pos+1,S.steps.length)}/${S.steps.length}</span></div>
     <div class="stage" id="stage">${inner}</div>
     <div class="footer" id="foot"><div id="verdict" hidden></div><button class="btn wide" id="check" ${canCheck?"":"disabled"}>Check</button></div>`;
   $("#quit").onclick=()=>quitView();
 }
 function quitView(){
-  app.innerHTML=`<div class="finish"><h2>Leave this stop?</h2><p class="muted" style="font-weight:700">You'll lose the progress from this lesson.</p>
+  app.innerHTML=`<div class="finish"><h2>Leave this lesson?</h2><p class="muted" style="font-weight:700">You'll lose the progress from this lesson.</p>
    <button class="btn wide" id="stay">Keep learning</button><button class="ghost" id="leave" style="color:var(--bad)">Leave lesson</button></div>`;
   $("#stay").onclick=()=>step(); $("#leave").onclick=route;
 }
-function distractors(word,field,n){return shuffle(S.c.words.filter(w=>w!==word).map(w=>w[field])).slice(0,n)}
+function distractors(word,field,n){const seen=new Set([word[field]]);return shuffle(S.pool).map(w=>w[field]).filter(x=>!seen.has(x)&&seen.add(x)).slice(0,n)}
 function step(){
   if(S.pos>=S.steps.length) return finish();
   const st=S.steps[S.pos];
-  ({tip:stepTip,meaning:stepChoice,reverse:stepChoice,listen:stepChoice,match:stepMatch,build:stepBuild,listenbuild:stepBuild,type:stepType})[st.t](st);
+  ({tip:stepTip,meaning:stepChoice,reverse:stepChoice,listen:stepChoice,match:stepMatch,build:stepBuild,listenbuild:stepBuild,type:stepType,speak:stepSpeak})[st.t](st);
 }
 function stepTip(){
-  const t=S.c.tip;
-  shell(`<div class="tip"><span class="flag">Uruguay tip · Parada ${S.i+1}</span><h2>${t.h}</h2><ul>${t.items.map(x=>`<li>${x}</li>`).join("")}</ul></div>
-   <p class="muted" style="font-weight:700;margin:0">Tap any word below to hear it.</p>
-   <div class="bank" style="justify-content:flex-start">${S.c.words.slice(0,6).map(w=>`<button class="tile" data-say="${esc(w[0])}">${esc(w[0])}</button>`).join("")}</div>`,true);
+  const t=S.part===1?S.c.tip:{h:"Did you know?",items:[S.c.tip2]};
+  shell(`<div class="tip"><span class="flag">Uruguay tip · Parada ${S.i+1} · Part ${S.part}</span><h2>${t.h}</h2><ul>${t.items.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+   <p class="muted" style="font-weight:700;margin:0">New words in this part. Tap one to hear it.</p>
+   <div class="bank" style="justify-content:flex-start">${S.words.map(w=>`<button class="tile" data-say="${esc(w[0])}">${esc(w[0])}</button>`).join("")}</div>`,true);
   app.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>speak(b.dataset.say));
   $("#check").textContent="Start"; $("#check").onclick=()=>{S.pos++;step()};
 }
@@ -479,10 +633,10 @@ function stepChoice(st){
   if($("#slow")) $("#slow").onclick=()=>speak(es,true);
   let pick=null;
   app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{app.querySelectorAll(".opt").forEach(x=>x.classList.remove("sel")); b.classList.add("sel"); pick=b.dataset.v; $("#check").disabled=false; if(st.t==="reverse")speak(pick)});
-  $("#check").onclick=()=>{const ok=pick===answer; app.querySelectorAll(".opt").forEach(x=>{if(x.dataset.v===answer)x.classList.add("right");else if(x.dataset.v===pick)x.classList.add("wrong")}); verdict(ok,st.t==="meaning"?`${es} = ${en}`:`${es} = ${en}`,es)};
+  $("#check").onclick=()=>{const ok=pick===answer; app.querySelectorAll(".opt").forEach(x=>{if(x.dataset.v===answer)x.classList.add("right");else if(x.dataset.v===pick)x.classList.add("wrong")}); verdict(ok,`${es} = ${en}`,es)};
 }
 function stepMatch(){
-  const pairs=shuffle(S.c.words).slice(0,5); const left=shuffle(pairs), right=shuffle(pairs);
+  const pairs=shuffle(S.words).slice(0,5); const left=shuffle(pairs), right=shuffle(pairs);
   shell(`<span class="prompt-kind">Match the pairs</span><div class="pairs"><div class="col">${left.map(p=>`<button class="opt" data-k="${esc(p[0])}" data-s="es">${esc(p[0])}</button>`).join("")}</div>
     <div class="col">${right.map(p=>`<button class="opt" data-k="${esc(p[0])}" data-s="en">${esc(p[1])}</button>`).join("")}</div></div>`,false);
   $("#check").hidden=true; let sel=null, found=0, miss=false;
@@ -491,13 +645,13 @@ function stepMatch(){
     if(b.dataset.s==="es") speak(b.dataset.k);
     if(!sel||sel.dataset.s===b.dataset.s){if(sel)sel.classList.remove("sel"); sel=b; b.classList.add("sel"); return}
     if(sel.dataset.k===b.dataset.k){[sel,b].forEach(x=>{x.classList.remove("sel");x.classList.add("right")}); blip(true); found++; sel=null;
-      if(found===5){$("#check").hidden=false; verdict(!miss,null,null,true)}}
+      if(found===pairs.length){$("#check").hidden=false; verdict(!miss,null,null,true)}}
     else{const a=sel;[a,b].forEach(x=>x.classList.add("wrong","shake")); miss=true; blip(false); setTimeout(()=>[a,b].forEach(x=>x.classList.remove("wrong","shake","sel")),450); sel=null}
   });
 }
 function stepBuild(st){
   const [es,en]=st.s; const listen=st.t==="listenbuild";
-  const wordsEs=es.split(" "); const extra=shuffle(S.c.words.flatMap(w=>w[0].split(" ")).filter(x=>!wordsEs.includes(x))).slice(0,3);
+  const wordsEs=es.split(" "); const extra=shuffle([...new Set(S.pool.flatMap(w=>w[0].split(" ")).filter(x=>!wordsEs.includes(x)))]).slice(0,3);
   const bank=shuffle([...wordsEs,...extra]);
   shell(`<span class="prompt-kind">${listen?"Write what you hear":"Translate this"}</span>
     ${listen?`<div style="display:flex;gap:16px;align-items:end"><button class="speaker big" id="spk" aria-label="Play">${SPK}</button><button class="ghost" id="slow">🐢 Slower</button></div>`:`<span class="prompt">“${esc(en)}”</span>`}
@@ -519,32 +673,58 @@ function stepType(st){
   const inp=$("#ans"); inp.oninput=()=>$("#check").disabled=!inp.value.trim(); inp.onkeydown=e=>{if(e.key==="Enter"&&inp.value.trim())$("#check").click()};
   $("#check").onclick=()=>{inp.disabled=true; verdict(norm(inp.value)===norm(es),`${es} = ${en}`,es)};
 }
-const PRAISE=["¡Bien ahí!","¡Muy bien!","¡Excelente!","¡De más!","¡Genial!"];
+function stepSpeak(st){
+  const [es,en]=st.s;
+  shell(`<span class="prompt-kind">Say it out loud</span><div class="say"><button class="speaker" id="spk" aria-label="Play">${SPK}</button><span class="prompt">${esc(es)}</span></div>
+    <p class="muted" style="margin:0;font-weight:700">“${esc(en)}”. Listen first, then tap the microphone and say it.</p>
+    <div style="display:grid;justify-items:center;gap:12px;padding-block:10px"><button class="mic" id="mic" aria-label="Start speaking">🎤</button><p class="note" id="heard" style="margin:0" aria-live="polite">Tap the mic</p></div>`,false);
+  $("#spk").onclick=()=>speak(es); speak(es);
+  $("#check").textContent="Skip, I can't talk now"; $("#check").disabled=false; $("#check").onclick=()=>{S.pos++;step()};
+  $("#mic").onclick=()=>{
+    $("#mic").classList.add("on"); $("#heard").textContent="Listening…";
+    listenOnce("es-MX",alts=>{
+      $("#mic").classList.remove("on"); const best=alts.reduce((a,b)=>similarity(b,es)>similarity(a,es)?b:a);
+      const ok=similarity(best,es)>=.6; $("#heard").textContent=`I heard: “${best}”`;
+      if(ok){$("#check").textContent="Check"; verdict(true,`${es} = ${en}`,null)}
+      else $("#heard").textContent=`I heard: “${best}”. Almost! Try again, a bit slower.`;
+    },code=>{$("#mic").classList.remove("on"); $("#heard").textContent=micMsg(code)});
+  };
+}
+const PRAISE=["¡Bien ahí!","¡Muy bien!","¡Excelente!","¡De más!","¡Genial!","¡Pah, qué bien!"];
 function verdict(ok,line,say,isMatch){
-  const f=$("#foot"), v=$("#verdict"), b=$("#check");
+  const f=$("#foot"), v=$("#verdict"), b=$("#check"), p=L();
   app.querySelectorAll(".stage button,.stage input").forEach(x=>{if(!x.classList.contains("speaker")&&x.id!=="slow")x.disabled=true});
   const st=S.steps[S.pos];
-  if(ok){S.right++; S.combo++; S.best=Math.max(S.best,S.combo); if(S.combo>=3&&S.combo%3===0) comboPop(`${S.combo} in a row!`)}
-  else{S.wrong++; S.combo=0; if(!isMatch&&!S.retry.has(S.pos)){S.retry.add(S.pos); S.steps.push({...st})}}
+  if(ok){S.right++; S.combo++; S.best=Math.max(S.best,S.combo); if(S.combo>=3&&S.combo%3===0) comboPop(`${S.combo} in a row!`); if(S.mode==="review"&&st.w&&!S.retry.has(S.pos)) promoteWeak(p,st.w[0])}
+  else{S.wrong++; S.combo=0; if(st.w) addWeak(p,st.w); if(!isMatch&&!S.retry.has(S.pos)){S.retry.add(S.pos); S.steps.push({...st}); S.retry.add(S.steps.length-1)}}
   if(!isMatch) blip(ok);
   if(say) speak(say);
   f.classList.add(ok?"ok":"no"); v.hidden=false;
-  v.innerHTML=`<div class="verdict">${ok?PRAISE[Math.random()*PRAISE.length|0]:"Not quite"}</div>${line?`<div class="verdict-sub">${ok?"":"Answer: "}${esc(line)}</div>`:""}${!ok&&!isMatch?'<div class="verdict-sub muted">You\'ll see this one again at the end.</div>':""}`;
+  v.innerHTML=`<div class="verdict">${ok?PRAISE[Math.random()*PRAISE.length|0]:"Not quite"}</div>${line?`<div class="verdict-sub">${ok?"":"Answer: "}${esc(line)}</div>`:""}${!ok&&!isMatch?'<div class="verdict-sub muted">You\'ll see this one again at the end, and in Repaso.</div>':""}`;
   b.disabled=false; b.textContent="Continue"; b.className="btn wide "+(ok?"good":"bad");
   b.onclick=()=>{S.pos++; step()}; b.focus();
 }
 function comboPop(t){const d=document.createElement("div");d.className="combo";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1000)}
 function finish(){
   const p=L(), total=S.right+S.wrong, acc=total?Math.round(S.right/total*100):100;
-  const stars=acc>=90?3:acc>=70?2:1; const gained=10+S.right+(stars===3?5:0);
-  const t=today(); if(p.last!==t){p.streak=streakOf(p)+1; p.last=t}
-  p.xp+=gained; p.done[S.c.id]=Math.max(p.done[S.c.id]||0,stars); save();
+  if(S.mode==="review"){
+    p.reviews++; const gained=5+S.right; addXP(p,gained);
+    app.innerHTML=`<div class="finish"><span style="font-size:72px">🔁</span><h2>Repaso done!</h2>
+      <div class="tiles"><div class="stat"><small>XP</small><b>+${gained}</b></div><div class="stat"><small>Accuracy</small><b>${acc}%</b></div><div class="stat"><small>Still to review</small><b>${dueWeak(p).length}</b></div></div>
+      <button class="btn sun wide" id="next">Back to my route</button></div>`;
+    confetti(); blip(true); $("#next").onclick=route; return;
+  }
+  const stars=acc>=90?3:acc>=70?2:1; const gained=15+S.right+(stars===3?5:0);
+  p.parts[S.c.id]=p.parts[S.c.id]||{}; p.parts[S.c.id][S.part]=Math.max(p.parts[S.c.id][S.part]||0,stars);
+  addXP(p,gained);
+  const nextPart=S.part===1;
   app.innerHTML=`<div class="finish">${SUN.replace('class="sunmark"','class="sunmark" style="width:110px;height:110px;margin:0 auto"')}
-    <h2>Parada ${S.i+1} done!</h2><p class="muted" style="font-weight:800;margin:0;font-size:20px">${"★".repeat(stars)}${"☆".repeat(3-stars)} · ${S.c.title}</p>
+    <h2>Part ${S.part} done!</h2><p class="muted" style="font-weight:800;margin:0;font-size:20px">${starStr(stars)} · Parada ${S.i+1} · ${S.c.title}</p>
     <div class="tiles"><div class="stat"><small>XP</small><b>+${gained}</b></div><div class="stat"><small>Accuracy</small><b>${acc}%</b></div><div class="stat"><small>Streak</small><b>🔥 ${p.streak}</b></div></div>
-    <button class="btn wide" id="chat">💬 Chat with Robi</button><button class="btn sun wide" id="next">Continue</button><button class="ghost" id="again">Practise this stop again</button></div>`;
+    ${nextPart?`<button class="btn sun wide" id="p2">Start Part 2</button>`:""}<button class="btn wide" id="chat">💬 Chat with Robi</button><button class="${nextPart?"ghost":"btn sun wide"}" id="next">Back to my route</button><button class="ghost" id="again">Practise this part again</button></div>`;
   confetti(); blip(true);
-  $("#next").onclick=route; $("#chat").onclick=()=>startChat(S.i); $("#again").onclick=()=>startLesson(S.i);
+  const i=S.i, part=S.part;
+  $("#next").onclick=route; $("#chat").onclick=()=>startChat(i); $("#again").onclick=()=>startLesson(i,part); if(nextPart) $("#p2").onclick=()=>startLesson(i,2);
 }
 function confetti(){
   if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -556,59 +736,238 @@ function confetti(){
     if(++f<110)requestAnimationFrame(tick);else c.remove()})();
 }
 
+/* ---------- ¡Rápido! 60-second word race ---------- */
+function startRapido(){
+  const p=L(); let score=0, left=60, timer=null, cur=null, lock=false;
+  const pool=shuffle(ALLWORDS.filter(w=>w[0].length<=22));
+  app.innerHTML=`<div class="lessonbar"><button class="ghost" id="quit" aria-label="Stop">✕</button><div class="progress"><i id="tbar" style="width:100%;background:var(--sun)"></i></div><span class="chip xp" id="sc">0</span></div>
+    <div class="stage"><span class="prompt-kind">¡Rápido! What does it mean?</span><span class="prompt" id="word" style="font-size:clamp(34px,8vw,48px)"></span><div class="options" id="opts"></div></div>`;
+  $("#quit").onclick=()=>{clearInterval(timer); route()};
+  function next(){
+    cur=pool[(score+Math.random()*pool.length|0)%pool.length]; lock=false;
+    const seen=new Set([cur[1]]); const wrong=shuffle(ALLWORDS).map(w=>w[1]).filter(x=>!seen.has(x)&&seen.add(x)).slice(0,3);
+    $("#word").textContent=cur[0];
+    $("#opts").innerHTML=shuffle([cur[1],...wrong]).map(o=>`<button class="opt" data-v="${esc(o)}">${esc(o)}</button>`).join("");
+    app.querySelectorAll("#opts .opt").forEach(b=>b.onclick=()=>{
+      if(lock) return; lock=true;
+      if(b.dataset.v===cur[1]){score++; $("#sc").textContent=score; b.classList.add("right"); blip(true); setTimeout(next,180)}
+      else{b.classList.add("wrong","shake"); app.querySelector(`#opts .opt[data-v="${CSS.escape(cur[1])}"]`)?.classList.add("right"); blip(false); left=Math.max(0,left-2); setTimeout(next,700)}
+    });
+  }
+  timer=setInterval(()=>{left--; $("#tbar").style.width=(left/60*100)+"%"; if(left<=0){clearInterval(timer); done()}},1000);
+  function done(){
+    const isBest=score>p.best.rapido; if(isBest) p.best.rapido=score; save(); if(score) addXP(p,score); else checkStickers(p);
+    app.innerHTML=`<div class="finish"><span style="font-size:72px">⚡</span><h2>${score} word${score===1?"":"s"}!</h2>
+      <p class="muted" style="font-weight:800;margin:0;font-size:20px">${isBest&&score?"New best! ¡Pah!":`Best: ${p.best.rapido}`}</p>
+      <button class="btn sun wide" id="again">Play again</button><button class="ghost" id="next">Back to my route</button></div>`;
+    if(isBest&&score) confetti(); $("#again").onclick=startRapido; $("#next").onclick=route;
+  }
+  next();
+}
+
 /* ---------- Robi, the conversation robot ---------- */
 const ROBI='<svg viewBox="0 0 64 64" aria-hidden="true"><line x1="32" y1="4" x2="32" y2="14" stroke="var(--muted)" stroke-width="3"/><circle cx="32" cy="6" r="5" fill="var(--sun)"/><rect x="8" y="14" width="48" height="40" rx="14" fill="var(--celeste)"/><rect x="15" y="22" width="34" height="20" rx="10" fill="var(--surface)"/><circle cx="25" cy="32" r="4" fill="var(--ink)"/><circle cx="39" cy="32" r="4" fill="var(--ink)"/><path d="M26 47 Q32 51 38 47" stroke="var(--surface)" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="3" y="28" width="5" height="12" rx="2.5" fill="var(--celeste)"/><rect x="56" y="28" width="5" height="12" rx="2.5" fill="var(--celeste)"/></svg>';
 function similarity(a,b){const A=new Set(norm(a).split(" ")),B=new Set(norm(b).split(" "));let n=0;A.forEach(w=>{if(B.has(w))n++});return n/Math.max(A.size,B.size)}
+/* Chat bubbles shared by the stop chats and free talk. */
+function chatUI(log){
+  const ui={busy:false};
+  ui.bubble=(who,es,en,showEn)=>{
+    const d=document.createElement("div"); d.className="msg "+who;
+    d.innerHTML=`${who!=="me"?`<button class="mini" aria-label="Play">${SPK}</button>`:""}<div class="bub"><div class="es-line">${esc(es)}</div>${en?`${showEn?"":`<button class="ghost en-toggle">Show English</button>`}<div class="en-line" ${showEn?"":"hidden"}>${esc(en)}</div>`:""}</div>`;
+    const tg=d.querySelector(".en-toggle"); if(tg) tg.onclick=()=>{d.querySelector(".en-line").hidden=false; tg.remove()};
+    const m=d.querySelector(".mini"); if(m) m.onclick=()=>speak(es);
+    log.appendChild(d); d.scrollIntoView({block:"end",behavior:"smooth"});
+  };
+  ui.say=(msgs,then)=>{
+    if(!msgs.length){ui.busy=false; then&&then(); return}
+    ui.busy=true; const [m,...rest]=msgs; const d=document.createElement("div"); d.className="msg robi"; d.innerHTML=`<div class="bub dots"><span></span><span></span><span></span></div>`; log.appendChild(d); d.scrollIntoView({block:"end"});
+    setTimeout(()=>{d.remove(); ui.bubble(m.cls||"robi",m.es,m.en,m.show); if(m.cls!=="hint"||m.speak) speak(m.speakText||m.es); ui.say(rest,then)},Math.min(1100,450+m.es.length*12));
+  };
+  return ui;
+}
 function startChat(i){
   const c=COURSE[i], conv=CHATS[c.id], p=L(); const fill=s=>s.replace(/\{name\}/g,p.name);
-  let t=0, slips=0, busy=false;
+  let t=0, slips=0;
   app.innerHTML=`<div class="lessonbar"><button class="ghost" id="quit" aria-label="Leave chat">✕</button><div class="robi-head">${ROBI}<div><b>Robi</b><small>Parada ${i+1} · ${esc(c.title)}</small></div></div></div>
     <div class="chat" id="chatlog" aria-live="polite"></div>
     <div class="footer" id="foot"><div class="replies" id="replies"></div>
       <div class="typerow" id="typerow" hidden><input id="typed" class="typein" autocomplete="off" autocapitalize="off" spellcheck="false" lang="es" placeholder="Escribí acá (write here)"><button class="btn" id="send">Send</button></div>
       <button class="ghost" id="toggleType">⌨️ Type instead</button></div>`;
   $("#quit").onclick=route;
-  const log=$("#chatlog");
-  function bubble(who,es,en,showEn){
-    const d=document.createElement("div"); d.className="msg "+who;
-    d.innerHTML=`${who!=="me"?`<button class="mini" aria-label="Play">${SPK}</button>`:""}<div class="bub"><div class="es-line">${esc(es)}</div>${en?`${showEn?"":`<button class="ghost en-toggle">Show English</button>`}<div class="en-line" ${showEn?"":"hidden"}>${esc(en)}</div>`:""}</div>`;
-    const tg=d.querySelector(".en-toggle"); if(tg) tg.onclick=()=>{d.querySelector(".en-line").hidden=false; tg.remove()};
-    const m=d.querySelector(".mini"); if(m) m.onclick=()=>speak(es);
-    log.appendChild(d); d.scrollIntoView({block:"end",behavior:"smooth"});
-  }
-  function robiSay(es,en,then,cls,showEn){
-    busy=true; const d=document.createElement("div"); d.className="msg robi"; d.innerHTML=`<div class="bub dots"><span></span><span></span><span></span></div>`; log.appendChild(d); d.scrollIntoView({block:"end"});
-    setTimeout(()=>{d.remove(); bubble(cls||"robi",es,en,showEn); speak(es); busy=false; then&&then()},700);
-  }
+  const ui=chatUI($("#chatlog"));
   function showReplies(){
     const T=conv.turns[t]; $("#replies").innerHTML=shuffle(T.o).map(o=>`<button class="opt" data-k="${T.o.indexOf(o)}">${esc(fill(o[0]))}</button>`).join("");
-    app.querySelectorAll("#replies .opt").forEach(b=>b.onclick=()=>{if(!busy) answer(T.o[+b.dataset.k])});
+    app.querySelectorAll("#replies .opt").forEach(b=>b.onclick=()=>{if(!ui.busy) answer(T.o[+b.dataset.k])});
   }
-  function turn(){const T=conv.turns[t]; robiSay(fill(T.r[0]),fill(T.r[1]),showReplies)}
+  function turn(){const T=conv.turns[t]; ui.say([{es:fill(T.r[0]),en:fill(T.r[1])}],showReplies)}
   function answer(o,typedText){
-    $("#replies").innerHTML=""; bubble("me",typedText||fill(o[0]),fill(o[1]));
+    $("#replies").innerHTML=""; ui.bubble("me",typedText||fill(o[0]),fill(o[1]));
     if(o[2]==null){blip(true); t++; setTimeout(t<conv.turns.length?turn:end,350)}
-    else{blip(false); slips++; robiSay("¡Casi! Probá otra vez.",o[2],showReplies,"hint",true)}
+    else{blip(false); slips++; ui.say([{es:"¡Casi! Probá otra vez.",en:o[2],cls:"hint",show:true,speak:true}],showReplies)}
   }
   function sendTyped(){
-    const v=$("#typed").value.trim(); if(!v||busy) return; $("#typed").value="";
+    const v=$("#typed").value.trim(); if(!v||ui.busy) return; $("#typed").value="";
     const T=conv.turns[t]; let best=null,score=0;
     T.o.forEach(o=>{const sc=similarity(v,fill(o[0])); if(sc>score){score=sc;best=o}});
     if(best&&score>=.7) answer(best,v);
-    else{$("#replies").innerHTML=""; bubble("me",v,""); robiSay("Perdón, no entendí.","Sorry, I didn't understand. Check your spelling, or tap one of the replies.",showReplies,"hint",true)}
+    else{$("#replies").innerHTML=""; ui.bubble("me",v,""); ui.say([{es:"Perdón, no entendí.",en:"Sorry, I didn't understand. Check your spelling, or tap one of the replies.",cls:"hint",show:true,speak:true}],showReplies)}
   }
   $("#send").onclick=sendTyped; $("#typed").onkeydown=e=>{if(e.key==="Enter")sendTyped()};
   $("#toggleType").onclick=()=>{const r=$("#typerow"); r.hidden=!r.hidden; $("#toggleType").textContent=r.hidden?"⌨️ Type instead":"👆 Tap replies instead"; if(!r.hidden)$("#typed").focus()};
   function end(){
-    robiSay(fill(conv.end[0]),fill(conv.end[1]),()=>{
-      const first=!p.chats[c.id]; p.chats[c.id]=true; const gained=first?10:5; p.xp+=gained;
-      const td=today(); if(p.last!==td){p.streak=streakOf(p)+1; p.last=td} save();
+    ui.say([{es:fill(conv.end[0]),en:fill(conv.end[1])}],()=>{
+      const first=!p.chats[c.id]; p.chats[c.id]=true; const gained=first?10:5; addXP(p,gained);
       $("#typerow").hidden=true; $("#toggleType").hidden=true;
-      $("#replies").innerHTML=`<div class="verdict" style="color:var(--good)">Chat done! +${gained} XP${slips?"":" · perfect"}</div><button class="btn sun wide" id="done">Back to my route</button><button class="ghost" id="again">Chat again</button>`;
-      $("#done").onclick=route; $("#again").onclick=()=>startChat(i);
+      $("#replies").innerHTML=`<div class="verdict" style="color:var(--good)">Chat done! +${gained} XP${slips?"":" · perfect"}</div><button class="btn sun wide" id="done">Back to my route</button><button class="btn wide" id="free">Keep talking to Robi</button><button class="ghost" id="again">Chat again</button>`;
+      $("#done").onclick=route; $("#free").onclick=startTalk; $("#again").onclick=()=>startChat(i);
     });
   }
   turn();
+}
+
+/* ---------- Free talk with Robi: rule-based, works offline, answers Spanish or English ---------- */
+const EN_WORDS=new Set("i im my me you your is are am the what whats how where who do does can hello hi hey name from like love old years thank thanks please bye goodbye yes good fine tired hungry happy sad want know tell say mean joke quiz today weather school family".split(" "));
+const ES_WORDS=new Set("yo soy tengo me mi vos sos tenes que como donde quien hola buen dia buenas gracias chau si bien mal estoy quiero gusta el la los las un una de en y es esta llamo anos".split(" "));
+const tidy=s=>norm(s.replace(/[’']/g,""));
+function isEnglish(t){const w=tidy(t).split(" ");let en=0,es=0;w.forEach(x=>{if(EN_WORDS.has(x))en++;if(ES_WORDS.has(x))es++});return en>es}
+const PLACES={pakistan:"Pakistán",uruguay:"Uruguay",inglaterra:"Inglaterra",england:"Inglaterra",spain:"España",mexico:"México",lahore:"Lahore",karachi:"Karachi",islamabad:"Islamabad",montevideo:"Montevideo"};
+const cap=s=>PLACES[s]||s.charAt(0).toUpperCase()+s.slice(1);
+const pick=a=>a[Math.random()*a.length|0];
+function enToEsWord(x){x=x.trim().replace(/^(the|a|an) /,""); const hit=ALLWORDS.find(w=>w[1].toLowerCase().replace(/^(the|a|an) /,"").replace(/ \(.*\)$/,"")===x); return hit?hit[0]:null}
+/* English sentence -> how to say it in Spanish (feminine forms: both learners are girls). */
+function spanishFor(t,name){
+  const s=tidy(t); let m;
+  const R=[
+   [/^(hi|hello|hey)( robi)?$/,()=>"¡Hola, Robi!"],
+   [/how are you/,()=>"¿Cómo andás?"],
+   [/(whats|what is) your name/,()=>"¿Cómo te llamás?"],
+   [/where are you from/,()=>"¿De dónde sos?"],
+   [/how old are you/,()=>"¿Cuántos años tenés?"],
+   [/my name is (\w+)/,m=>`Me llamo ${cap(m[1])}`],
+   [/i(?: am|m) (\d+)(?: years old)?$/,m=>`Tengo ${m[1]} años`],
+   [/i(?: am|m) from (.+)/,m=>`Soy de ${cap(m[1])}`],
+   [/i live in (.+)/,m=>`Vivo en ${cap(m[1])}`],
+   [/i (?:like|love) (.+)/,m=>{const w=enToEsWord(m[1]); return w?`Me gusta ${w}`:`Me gusta… (${m[1]})`}],
+   [/i(?: am|m) (very )?hungry/,()=>"Tengo hambre"],
+   [/i(?: am|m) (very )?tired/,()=>"Estoy cansada"],
+   [/i(?: am|m) (very )?(happy|great)/,()=>"Estoy re contenta"],
+   [/i(?: am|m) (very )?sad/,()=>"Estoy triste"],
+   [/i(?: am|m) (very )?bored/,()=>"Estoy aburrida"],
+   [/i(?: am|m) (good|fine|ok|okay)/,()=>"Estoy bien"],
+   [/(thank you|thanks)/,()=>"¡Gracias!"],
+   [/(goodbye|bye|see you)/,()=>"Chau, nos vemos"],
+   [/what time is it/,()=>"¿Qué hora es?"],
+   [/i dont understand/,()=>"No entiendo"],
+   [/i love you/,()=>"Te quiero"],
+   [/tell me a joke/,()=>"Contame un chiste"],
+   [/(do you like|you like) (.+)/,m=>{const w=enToEsWord(m[2]); return `¿Te gusta ${w||m[2]}?`}]
+  ];
+  for(const [re,f] of R){if((m=s.match(re))) return f(m)}
+  return null;
+}
+/* Gentle corrections for mistakes English speakers make. */
+function correctionsFor(t){
+  const s=tidy(t), out=[]; let m;
+  if((m=s.match(/\b(?:yo )?soy (\d+)( anos?)?\b/))) out.push({es:`Para la edad usamos «tener»: Tengo ${m[1]} años.`,en:`For age, Spanish uses "to have": Tengo ${m[1]} años.`});
+  if((m=s.match(/\bestoy (\d+)\b/))) out.push({es:`Se dice: Tengo ${m[1]} años.`,en:`Say: Tengo ${m[1]} años (I am ${m[1]}).`});
+  if(/\b(tu eres|eres)\b/.test(s)) out.push({es:"En Uruguay decimos «vos sos» en vez de «tú eres».",en:"In Uruguay people say vos sos instead of tú eres."});
+  if(/\b(tu tienes|tienes)\b/.test(s)) out.push({es:"En Uruguay: «vos tenés».",en:"In Uruguay: vos tenés (you have)."});
+  if(/\b(tu quieres|quieres)\b/.test(s)) out.push({es:"En Uruguay: «vos querés».",en:"In Uruguay: vos querés (you want)."});
+  if(/\bbuenos dias\b/.test(s)) out.push({es:"Acá decimos «buen día».",en:"In Uruguay people say buen día in the morning."});
+  if(/\byo gusta\b/.test(s)) out.push({es:"Se dice «me gusta».",en:"Say me gusta (I like), not yo gusta."});
+  if(/\bme llamo es\b/.test(s)) out.push({es:"Solo «me llamo…» o «mi nombre es…».",en:"Say me llamo… or mi nombre es…, not both."});
+  if(/\bcomo estas\b/.test(s)) out.push({es:"¡Bien! Y en Uruguay también decimos «¿cómo andás?».",en:"Good! Uruguayans also say ¿cómo andás?"});
+  return out;
+}
+const JOKES=[
+ ["¿Por qué el libro de matemáticas está triste? ¡Porque tiene muchos problemas! 😄","Why is the maths book sad? Because it has lots of problems!"],
+ ["¿Qué hace una abeja en el gimnasio? ¡Zum-ba! 🐝","What does a bee do at the gym? Zumba! (Bees say 'zum'.)"],
+ ["¿Qué le dice un techo a otro techo? ¡Techo de menos! 🏠","What does one roof say to another? 'Techo de menos', which sounds like 'te echo de menos', I miss you!"],
+ ["—Robi, ¿sabés nadar? —No, ¡me oxido! 🤖","Robi, can you swim? No, I go rusty!"]
+];
+function robiBrain(text,st,name){
+  const s=tidy(text); let m; const out=[]; const say=(es,en)=>out.push({es,en});
+  if(/(suicid|kill myself|hurt myself|matarme|lastimarme|quiero morir|want to die)/.test(s)){
+    say("Eso es muy importante. Por favor, hablá ahora con tu familia o con un adulto de confianza.","That's really important. Please talk to your family or a trusted adult right now. You don't have to deal with it alone.");return out}
+  if(st.quiz){
+    const q=st.quiz; const ok=similarity(text,q.es)>=.7||tidy(text)===tidy(q.es);
+    if(ok){blip(true); st.quizScore++; say(pick(["¡Exacto!","¡Bien ahí!","¡De más!"])+` «${q.es}».`,`Correct! ${q.es} = ${q.en}.`)}
+    else{blip(false); say(`¡Casi! Se dice «${q.es}».`,`Almost! "${q.en}" is ${q.es}.`)}
+    st.quizN++;
+    if(st.quizN<5){{const w=pick(ALLWORDS); st.quiz={es:w[0],en:w[1]}} say(`¿Cómo se dice «${st.quiz.en}»?`,`How do you say "${st.quiz.en}"?`)}
+    else{say(`¡Terminamos! Sacaste ${st.quizScore} de 5. ${st.quizScore>=4?"¡Sos una genia!":"¡Seguí practicando!"}`,`Done! You got ${st.quizScore} out of 5.`); st.quiz=null}
+    return out;
+  }
+  if(/\b(quiz|test me|practice|practicar|preguntame|examen)\b/.test(s)){
+    const w=pick(ALLWORDS); st.quiz={es:w[0],en:w[1]}; st.quizN=0; st.quizScore=0;
+    say("¡Dale! Te hago 5 preguntas.","Sure! I'll ask you 5 questions."); say(`¿Cómo se dice «${w[1]}»?`,`How do you say "${w[1]}"?`); return out}
+  if((m=s.match(/(?:how do you say|como se dice|como digo) (.+)/))){
+    const q=m[1].replace(/ in spanish$/,"").replace(/^(the|a|an) /,""); const w=enToEsWord(q)||(ALLWORDS.find(w=>w[1].toLowerCase().includes(q))||[])[0];
+    if(w) say(`Se dice «${w}».`,`You say: ${w}`); else say("Mmm, esa palabra todavía no la sé. ¡Probá con otra!","Hmm, I don't know that word yet. Try another!"); return out}
+  if((m=s.match(/(?:what does|que significa|que quiere decir) (.+?)(?: mean)?$/))){
+    const hit=ALLWORDS.find(w=>tidy(w[0])===m[1]||tidy(w[0]).includes(m[1]));
+    if(hit) say(`«${hit[0]}» significa «${hit[1]}».`,`${hit[0]} means "${hit[1]}".`); else say("No sé esa palabra todavía. ¡Preguntale a tu papá!","I don't know that word yet. Ask your dad!"); return out}
+  if(/\b(chiste|joke|funny|hazme reir)\b/.test(s)){const j=pick(JOKES); say(j[0],j[1]); return out}
+  if(/\b(te quiero|love you|sos la mejor|you are the best)\b/.test(s)){say(`¡Ay, qué linda! Yo también te quiero, ${name}. 💙`,`Aww, how sweet! I love you too, ${name}.`); return out}
+  if((m=s.match(/(?:me llamo|mi nombre es|my name is) (\w+)/))){say(`¡Mucho gusto, ${cap(m[1])}! Yo soy Robi.`,`Nice to meet you, ${cap(m[1])}! I'm Robi.`); say("¿De dónde sos?","Where are you from?"); return out}
+  if((m=s.match(/(?:tengo|i am|im|soy|estoy) (\d+)/))){const n=+m[1]; say(`¡${n} años! ${n<18?"¡Qué joven!":"¡Bárbaro!"} Yo tengo dos años… de robot. 🤖`,`${n}! I'm two… in robot years.`); say("¿Y vas al liceo?","And do you go to high school?"); return out}
+  if(/pakistan/.test(s)){say("¡Pakistán! Qué lindo. Allá toman mucho té, ¿no? Acá en Uruguay tomamos mate.","Pakistan! Lovely. People drink lots of tea there, right? Here in Uruguay we drink mate."); say("¿Probaste el mate alguna vez?","Have you ever tried mate?"); return out}
+  if((m=s.match(/(?:soy de|vivo en|im from|i am from|i live in) (\w+)/))){say(`¡${cap(m[1])}! Me encantaría conocer. Yo soy de Montevideo.`,`${cap(m[1])}! I'd love to visit. I'm from Montevideo.`); say("¿Qué te gusta hacer?","What do you like doing?"); return out}
+  if(/(como te llamas|quien sos|your name|who are you)/.test(s)){say("Me llamo Robi. Soy un robot de Montevideo y me encanta el mate.","My name is Robi. I'm a robot from Montevideo and I love mate."); say(`¿Y vos, ${name}, cómo andás?`,`And you, ${name}, how are you doing?`); return out}
+  if(/(cuantos anos|how old)/.test(s)){say("Tengo dos años… de robot. 🤖 ¿Y vos?","I'm two… in robot years. And you?"); return out}
+  if(/(de donde sos|de donde eres|where are you from)/.test(s)){say("Soy de Montevideo, la capital de Uruguay. ¡Tiene una rambla re larga!","I'm from Montevideo, the capital of Uruguay. It has a really long seafront!"); say("¿Y vos, de dónde sos?","And where are you from?"); return out}
+  if(/(como andas|como estas|que tal|todo bien|how are you)/.test(s)){say(pick(["¡Todo bien, ta! ¿Y vos?","¡Re bien! ¿Y vos, cómo andás?"]),"All good! And you?"); return out}
+  if(/\b(triste|mal|cansada|cansado|aburrida|sad|tired|bored|bad)\b/.test(s)){say("¡Uy! ¿Qué pasó? A veces un mate y una charla ayudan.","Oh no! What happened? Sometimes a mate and a chat help."); say("¿Querés que te cuente un chiste?","Want me to tell you a joke?"); return out}
+  if(/(^| )(bien|re bien|muy bien|genial|contenta|good|fine|great|ok|okay)( |$)/.test(s)){say(pick(["¡Qué bueno! Me alegro.","¡Bárbaro! Me alegro mucho."]),"Great! I'm glad."); say(pick(["¿Qué hiciste hoy?","¿Qué vas a hacer el finde?"]),"What did you do today? / What will you do at the weekend?"); return out}
+  if(/(^| )(hola|buenas|buen dia|hi|hello|hey)( |$)/.test(s)){say(`¡Hola, ${name}! ¿Todo bien?`,`Hi, ${name}! All good?`); return out}
+  if(/\b(mate|yerba)\b/.test(s)){say("¡Me encanta el mate! Se toma con yerba, agua caliente y una bombilla. ¡Y se comparte!","I love mate! You drink it with yerba, hot water and a metal straw. And you share it!"); return out}
+  if(/\b(comida|comer|hambre|chivito|asado|food|eat|hungry|pizza|dulce)\b/.test(s)){say(pick(["¡Tengo hambre! Mi comida favorita es el chivito. ¿Y la tuya?","Acá comemos asado los domingos. ¿Cuál es tu comida favorita?"]),"I'm hungry! My favourite food is the chivito. What's yours?"); return out}
+  if(/\b(futbol|partido|penarol|nacional|celeste|football|soccer|gol)\b/.test(s)){say("¡Vamos la Celeste! Uruguay ganó el primer Mundial en 1930.","Come on Uruguay! Uruguay won the first World Cup in 1930."); say("¿De qué cuadro sos?","Which team do you support?"); return out}
+  if(/\b(musica|candombe|cancion|music|song|cantar)\b/.test(s)){say("¡El candombe es lo más! Son tambores en la calle, sobre todo en carnaval.","Candombe is the best! It's drums in the street, especially at carnival."); say("¿Qué música te gusta?","What music do you like?"); return out}
+  if(/\b(liceo|colegio|escuela|school|deberes|homework|clase|class)\b/.test(s)){say("¿Cómo te va en el liceo? ¿Tenés muchos deberes?","How's high school going? Do you have lots of homework?"); return out}
+  if(/\b(familia|hermana|hermano|mama|papa|family|sister|brother|mum|mom|dad)\b/.test(s)){say("¡Qué lindo! La familia es lo más importante. ¿Tenés hermanos?","How lovely! Family is the most important thing. Do you have brothers or sisters?"); return out}
+  if(/\b(clima|tiempo|calor|frio|llueve|lluvia|weather|hot|cold|rain)\b/.test(s)){say("Acá en Uruguay ahora empieza el verano. ¡Hace calor y vamos a la playa!","Here in Uruguay summer is starting now. It's hot and we go to the beach!"); say("¿Y allá, hace calor o frío?","And where you are, is it hot or cold?"); return out}
+  if(/\b(bondi|omnibus|bus|viaje|travel|viajar)\b/.test(s)){say("¡Me encanta andar en bondi por la rambla!","I love riding the bus along the seafront!"); return out}
+  if(/(que hora|what time)/.test(s)){say(`Son las ${new Date().toLocaleTimeString("es-UY",{hour:"numeric",minute:"2-digit"})} donde estás vos.`,"That's the time where you are."); return out}
+  if(/(que dia|what day|hoy es|today)/.test(s)){say(`Hoy es ${new Date().toLocaleDateString("es-UY",{weekday:"long",day:"numeric",month:"long"})}.`,"That's today's date."); return out}
+  if((m=s.match(/(?:me gusta|me encanta|i like|i love) (.+)/))){say(`¡A mí también me gusta ${m[1]}! 😄`,`I like ${m[1]} too!`); say("¿Por qué te gusta?","Why do you like it?"); return out}
+  if(/\b(gracias|thanks?|thank you)\b/.test(s)){say("¡De nada! Para eso estoy.","You're welcome! That's what I'm here for."); return out}
+  if(/\b(chau|adios|nos vemos|bye|goodbye)\b/.test(s)){say(`¡Chau, ${name}! Nos vemos mañana. ¡No pierdas la racha! 🔥`,`Bye, ${name}! See you tomorrow. Don't lose your streak!`); return out}
+  if(/^(si|yes|claro|obvio)$/.test(s)){say("¡Bárbaro! Contame más.","Great! Tell me more."); return out}
+  if(/^(no|nop|nope)$/.test(s)){say("Ta, no pasa nada. ¿De qué querés hablar?","OK, no problem. What do you want to talk about?"); return out}
+  say(pick(["Mmm, no entendí del todo. ¿Me lo decís más simple?","¡Pah! Esa no la entendí. Probá con otras palabras."]),"Hmm, I didn't quite understand. Try simpler words, or tap a suggestion below.");
+  return out;
+}
+const SUGGEST=["¡Hola, Robi!","¿Cómo te llamás?","¿De dónde sos?","Tengo 14 años","Me gusta el fútbol","How do you say beach?","¿Qué significa bondi?","Contame un chiste","Quiz me!","What's your name?","I'm from Pakistan","¿Qué hora es?","Chau"];
+function startTalk(){
+  const p=L(); const st={quiz:null};
+  app.innerHTML=`<div class="lessonbar"><button class="ghost" id="quit" aria-label="Back">✕</button><div class="robi-head">${ROBI}<div><b>Robi</b><small>Free talk · Spanish or English</small></div></div></div>
+    <div class="chat" id="chatlog" aria-live="polite"></div>
+    <div class="footer" id="foot">
+      <div class="chips" id="chips">${shuffle(SUGGEST).slice(0,6).map(x=>`<button class="chipbtn">${esc(x)}</button>`).join("")}</div>
+      <div class="typerow"><input id="typed" class="typein" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="Write to Robi…">${SR?`<button class="mic small" id="mic" aria-label="Speak in Spanish">🎤</button>`:""}<button class="btn" id="send">Send</button></div>
+      <p class="note" id="micnote" style="margin:0" hidden></p></div>`;
+  $("#quit").onclick=route;
+  const ui=chatUI($("#chatlog"));
+  function send(text){
+    text=text.trim(); if(!text||ui.busy) return; ui.bubble("me",text,""); p.robiMsgs++; save(); if(p.robiMsgs%5===0) addXP(p,3); else checkStickers(p);
+    const msgs=[];
+    if(isEnglish(text)&&!st.quiz&&!/(how do you say|what does|mean|quiz|test me|joke)/.test(tidy(text))){const es=spanishFor(text,p.name); msgs.push(es?{es:`En español: ${es}`,en:"Tap the speaker to hear it, then try saying it to me in Spanish!",cls:"hint",show:true,speak:true,speakText:es}:{es:"¡Probá decirlo en español también!",en:"Try saying it in Spanish too! I'll answer anyway.",cls:"hint",show:true})}
+    if(!st.quiz) correctionsFor(text).forEach(c=>msgs.push({...c,cls:"hint",show:true,speak:true}));
+    robiBrain(text,st,p.name).forEach(m=>msgs.push(m));
+    ui.say(msgs,()=>{$("#chips").innerHTML=(st.quiz?[]:shuffle(SUGGEST).slice(0,6)).map(x=>`<button class="chipbtn">${esc(x)}</button>`).join(""); bindChips()});
+  }
+  function bindChips(){app.querySelectorAll(".chipbtn").forEach(b=>b.onclick=()=>send(b.textContent))}
+  bindChips();
+  $("#send").onclick=()=>{send($("#typed").value); $("#typed").value=""};
+  $("#typed").onkeydown=e=>{if(e.key==="Enter"){send($("#typed").value); $("#typed").value=""}};
+  if($("#mic")) $("#mic").onclick=()=>{
+    $("#mic").classList.add("on"); const n=$("#micnote"); n.hidden=false; n.textContent="Listening… speak in Spanish";
+    listenOnce("es-MX",alts=>{$("#mic").classList.remove("on"); n.hidden=true; send(alts[0])},code=>{$("#mic").classList.remove("on"); n.textContent=micMsg(code)});
+  };
+  const firstTime=!p.robiMsgs;
+  ui.say([{es:`¡Hola, ${p.name}! Soy Robi. 🤖`,en:`Hi, ${p.name}! I'm Robi.`},
+          {es:firstTime?"Podés escribirme en español o en inglés. Yo te ayudo.":pick(["¡Qué bueno verte de nuevo! ¿Cómo andás?","¡Volviste! ¿Qué hiciste hoy?"]),en:firstTime?"You can write to me in Spanish or English. I'll help you.":"Great to see you again! How are you?"}]);
 }
 
 state.active!=null&&state.learners[state.active]?route():home();
