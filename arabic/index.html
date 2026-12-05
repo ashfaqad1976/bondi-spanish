@@ -180,6 +180,42 @@ h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:.0
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:30}
 .note{font-size:14px;color:var(--muted);line-height:1.5;text-align:center;margin-top:16px}
 .typein{width:100%;font:inherit;font-size:22px;font-weight:700;padding:16px;border-radius:16px;border:2px solid var(--line);background:var(--surface);color:var(--ink);-webkit-user-select:text;user-select:text}
+
+/* talk back, settings, word bank */
+.chip.speed{color:var(--cyan);font-size:13px;padding:5px 9px;white-space:nowrap}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg .opt{text-align:center;font-size:15px;padding:12px 6px}
+.talkcard{background:linear-gradient(120deg,#0E6E86,#123A6B);box-shadow:0 5px 0 #08304A,0 0 30px #29E3FF40}
+.talkcard:active{box-shadow:0 2px 0 #08304A}
+.wod{margin-top:12px;width:100%;text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:12px 14px;display:grid;gap:6px}
+.wodrow{display:flex;align-items:center;gap:14px;flex-direction:row-reverse;justify-content:flex-end}
+.wodrow .ar{font-size:30px;color:var(--gold)}
+.bubble{border-radius:20px;padding:14px;display:grid;gap:8px}
+.bubble.them{background:var(--surface);border:2px solid var(--line);border-top-left-radius:6px}
+.bubble.me{background:var(--good-soft);border:2px solid var(--good);color:var(--good)}
+.bubble.me .ar,.bubble.me .en-line{color:var(--ink)}
+.bubble.miss{background:#3A2A08;border-color:var(--gold);color:var(--gold)}
+.bigrow{display:flex;align-items:center;gap:14px}
+.bigrow > div{flex:1;text-align:right;min-width:0}
+.bigrow .ar{font-size:clamp(30px,8.5vw,42px);line-height:1.35;display:block}
+.bigrow .tr{font-size:18px;display:block}
+.bubtools{display:flex;gap:6px;justify-content:space-between}
+.bubtools .ghost{padding:4px 0;font-size:15px}
+.en-line{color:var(--muted);font-weight:700}
+.goal{background:#2A1640;border:2px solid var(--maroon);border-radius:14px;padding:10px 14px;font-weight:700}
+.goal b{color:var(--gold)}
+.answerbox{display:grid;gap:12px}
+.btn.mic{background:var(--maroon);color:#fff;box-shadow:0 5px 0 #3A0B26,0 0 24px #A3214F55;font-size:22px}
+.btn.mic:active{box-shadow:0 1px 0 #3A0B26}
+.typerow{display:flex;gap:8px}
+.typerow .typein{flex:1;min-width:0;font-size:18px;padding:12px}
+.typerow .btn{padding:10px 16px}
+.answerbox .tray{min-height:70px}
+.wbrow{display:flex;align-items:center;gap:6px}
+.wlplay{flex:1;display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;background:var(--bg2);border-radius:12px;padding:8px 12px;border:0;text-align:left}
+.wlplay .ar{grid-row:span 2;grid-column:2;grid-row-start:1;font-size:24px}
+.wlplay .en{font-weight:700}
+.wlplay .tr{font-size:14px}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -303,6 +339,112 @@ const COURSE=[
    {w:[["كلمني","kallimni"],["بعدين","ba'dain"]],en:"Call me later"},
    {w:[["تمام","tamaam"],["نشوفك","nshoofak"],["باجر","baachir"]],en:"Cool, see you tomorrow"}]}
 ];
+/* ---------- Daily Life track: everyday Gulf words, its own unlock path ---------- */
+COURSE.forEach(c=>c.track="main");
+COURSE.push(
+ {id:"basics",track:"daily",title:"Everyday Essentials",ar:"شنو؟ ليش؟",sub:"Words you hear all day",
+  tip:{h:"The words every Qatari uses daily",items:[
+   "Yes is <span class='ar'>إي</span> <b class='tr'>ee</b>. No is <b class='tr'>la</b>. OK is <b class='tr'>okay</b>, same as English.",
+   "Question words: <b class='tr'>shinu?</b> (what?), <b class='tr'>laish?</b> (why?), <b class='tr'>shlon?</b> (how?), <b class='tr'>minu?</b> (who?).",
+   "<b class='tr'>abi</b> = I want. <b class='tr'>ma abi</b> = I don't want. <b class='tr'>ma</b> in front makes it \"not\"."]},
+  words:[["إي","ee","yes"],["لا","la","no"],["شنو؟","shinu?","what?"],["ليش؟","laish?","why?"],["شلون؟","shlon?","how?"],["منو؟","minu?","who?"],["يعني","ya'ni","I mean, like"],["بس","bas","just, only, enough"],["خلني","khallni","let me"],["ما أبي","ma abi","I don't want"],["أوكي","okay","OK"],["شي","shay","something, a thing"]],
+  sentences:[
+   {w:[["شنو","shinu"],["هذا؟","haatha?"]],en:"What is this?"},
+   {w:[["ليش","laish"],["لا؟","la?"]],en:"Why not?"},
+   {w:[["خلني","khallni"],["أشوف","ashoof"]],en:"Let me see"},
+   {w:[["ما أبي","ma abi"],["شي","shay"]],en:"I don't want anything"}]},
+ {id:"mood",track:"daily",title:"Mood Check",ar:"شفيك؟",sub:"Feelings",
+  tip:{h:"How are you feeling?",items:[
+   "<span class='ar'>شفيك؟</span> <b class='tr'>shfeek?</b> means \"what's wrong?\". Answer <b class='tr'>ma feeni shay</b>, \"nothing's wrong\".",
+   "<b class='tr'>tafshaan</b> is the Gulf word for bored. Every teen in Qatar says it.",
+   "<b class='tr'>mistaanis</b> = having a good time. <b class='tr'>m'assib</b> = angry."]},
+  words:[["شفيك؟","shfeek?","what's wrong?"],["ما فيني شي","ma feeni shay","nothing's wrong with me"],["طفشان","tafshaan","bored"],["مستانس","mistaanis","happy, having fun"],["مبسوط","mabsoot","pleased, happy"],["زعلان","za'laan","upset"],["معصب","m'assib","angry"],["تعبان","ta'baan","tired"],["نعسان","na'saan","sleepy"],["عطشان","'atshaan","thirsty"],["خايف","khaayif","scared"]],
+  sentences:[
+   {w:[["أنا","ana"],["طفشان","tafshaan"],["وايد","waayid"]],en:"I'm really bored"},
+   {w:[["ما فيني شي","ma feeni shay"],["بس","bas"],["تعبان","ta'baan"]],en:"Nothing's wrong, I'm just tired"},
+   {w:[["ليش","laish"],["زعلان؟","za'laan?"]],en:"Why are you upset?"},
+   {w:[["أنا","ana"],["مستانس","mistaanis"],["اليوم","il-yoom"]],en:"I'm having fun today"}]},
+ {id:"home",track:"daily",title:"Home Base",ar:"في البيت",sub:"At home",
+  tip:{h:"Around the house",items:[
+   "The most important thing in a Qatari house: <span class='ar'>المكيف</span> <b class='tr'>il-mukayyif</b>, the AC.",
+   "Window is <b class='tr'>dreesha</b>, a word only the Gulf uses.",
+   "Commands: <b class='tr'>shaghghil</b> (turn on), <b class='tr'>taffi</b> (turn off), <b class='tr'>sakkir</b> (close), <b class='tr'>iftah</b> (open)."]},
+  words:[["الغرفة","il-ghurfa","the room"],["المطبخ","il-matbakh","the kitchen"],["المكيف","il-mukayyif","the AC"],["الدريشة","id-dreesha","the window"],["الباب","il-baab","the door"],["الثلاجة","ith-thallaaja","the fridge"],["الجوال","il-jawwaal","the mobile phone"],["الشاحن","ish-shaahin","the charger"],["شغل","shaghghil","turn on"],["طفي","taffi","turn off"],["سكر","sakkir","close"],["افتح","iftah","open"]],
+  sentences:[
+   {w:[["شغل","shaghghil"],["المكيف","il-mukayyif"]],en:"Turn on the AC"},
+   {w:[["وين","wain"],["الشاحن؟","ish-shaahin?"]],en:"Where's the charger?"},
+   {w:[["سكر","sakkir"],["الباب","il-baab"],["لو سمحت","law samaht"]],en:"Close the door, please"},
+   {w:[["أنا","ana"],["في","fi"],["الغرفة","il-ghurfa"]],en:"I'm in the room"}]},
+ {id:"shop",track:"daily",title:"Shop Run",ar:"بكم؟",sub:"Shopping and money",
+  tip:{h:"Spending riyals",items:[
+   "Qatar's money is the riyal: <span class='ar'>ريال</span> <b class='tr'>riyaal</b>. Money in general is <b class='tr'>floos</b>.",
+   "<b class='tr'>b-kam?</b> = how much? The corner shop is the <b class='tr'>bagaala</b>.",
+   "<b class='tr'>'atni</b> = give me. Polite version: <b class='tr'>'atni haatha law samaht</b>."]},
+  words:[["بقالة","bagaala","corner shop"],["ريال","riyaal","riyal"],["فلوس","floos","money"],["بكم؟","b-kam?","how much?"],["غالي","ghaali","expensive"],["رخيص","rakhees","cheap"],["هذا","haatha","this"],["عطني","'atni","give me"],["خصم","khasm","discount"],["تفضل","tfaddal","here you go"],["كاش","kaash","cash"]],
+  sentences:[
+   {w:[["هذا","haatha"],["بكم؟","b-kam?"]],en:"How much is this?"},
+   {w:[["غالي","ghaali"],["وايد","waayid"]],en:"Really expensive"},
+   {w:[["عطني","'atni"],["هذا","haatha"],["لو سمحت","law samaht"]],en:"Give me this, please"},
+   {w:[["عشرة","'ashara"],["ريال","riyaal"]],en:"Ten riyals"}]},
+ {id:"school",track:"daily",title:"School Days",ar:"المدرسة",sub:"School",
+  tip:{h:"School talk",items:[
+   "School hours are <span class='ar'>الدوام</span> <b class='tr'>id-dawaam</b>. The same word means work hours.",
+   "Pen is <b class='tr'>galam</b>. The Gulf turns the q sound into g again.",
+   "<b class='tr'>faahim</b> = I understand. <b class='tr'>mub faahim</b> = I don't get it."]},
+  words:[["المدرسة","il-madrasa","school"],["المدرس","il-mudarris","the teacher"],["الدوام","id-dawaam","school hours"],["واجب","waajib","homework"],["امتحان","imtihaan","exam"],["الصف","is-saff","the class"],["إجازة","ijaaza","holiday"],["كتاب","kitaab","book"],["قلم","galam","pen"],["فاهم","faahim","I understand"],["مب فاهم","mub faahim","I don't get it"],["سؤال","su'aal","question"]],
+  sentences:[
+   {w:[["عندي","'indi"],["امتحان","imtihaan"],["باجر","baachir"]],en:"I have an exam tomorrow"},
+   {w:[["مب فاهم","mub faahim"],["هالسؤال","has-su'aal"]],en:"I don't get this question"},
+   {w:[["خلصت","khallast"],["الواجب","il-waajib"]],en:"I finished the homework"},
+   {w:[["باجر","baachir"],["إجازة","ijaaza"]],en:"Tomorrow is a holiday"}]},
+ {id:"weather",track:"daily",title:"Heat Wave",ar:"حر وايد",sub:"Weather and time of day",
+  tip:{h:"Qatar weather",items:[
+   "Summer in Qatar: <span class='ar'>حر وايد</span> <b class='tr'>harr waayid</b>, really hot, and <b class='tr'>rutooba</b>, humidity.",
+   "Dust storms are <b class='tr'>ghbaar</b>. Winter is <b class='tr'>ish-shita</b>.",
+   "Times of day: <b class='tr'>is-subh</b> (morning), <b class='tr'>il-'asr</b> (afternoon), <b class='tr'>il-lail</b> (night)."]},
+  words:[["حر","harr","hot"],["برد","bard","cold"],["رطوبة","rutooba","humidity"],["غبار","ghbaar","dust"],["مطر","matar","rain"],["الصيف","is-saif","summer"],["الشتا","ish-shita","winter"],["الصبح","is-subh","morning"],["العصر","il-'asr","afternoon"],["الليل","il-lail","night"],["الجو","il-jaw","the weather"]],
+  sentences:[
+   {w:[["اليوم","il-yoom"],["حر","harr"],["وايد","waayid"]],en:"It's really hot today"},
+   {w:[["الجو","il-jaw"],["حلو","helw"],["الليل","il-lail"]],en:"The weather is nice tonight"},
+   {w:[["في","fi"],["غبار","ghbaar"],["اليوم","il-yoom"]],en:"There's dust today"},
+   {w:[["نلعب","nil'ab"],["العصر؟","il-'asr?"]],en:"Shall we play in the afternoon?"}]}
+);
+
+/* ---------- Talk Back: someone asks in Arabic, you answer in Arabic ----------
+   q: [arabic, transliteration, english]; goal: what to reply (English); a: accepted answers, first one is the model answer. */
+const TALK=[
+ {id:"meet",title:"New Kid",icon:"👋",sub:"Meet someone at school",turns:[
+  {q:["السلام عليكم","as-salaamu 'alaykum","Peace be upon you (hello)"],goal:"Reply to the greeting",a:[["وعليكم السلام","wa'alaykum is-salaam","And upon you peace"],["وعليكم السلام","wa 'alaykum is-salaam","And upon you peace"]]},
+  {q:["شلونك؟","shlonak?","How are you?"],goal:"Say you're good, thank God",a:[["زين الحمد لله","zain il-hamdu lillah","Good, thank God"],["الحمد لله زين","il-hamdu lillah zain","Thank God, good"],["زين","zain","Good"]]},
+  {q:["شنو اسمك؟","shinu ismak?","What's your name?"],goal:"Say your name is Anas",a:[["اسمي أنس","ismi Anas","My name is Anas"]]},
+  {q:["من وين إنت؟","min wain inta?","Where are you from?"],goal:"Say you're from Pakistan",a:[["أنا من باكستان","ana min Pakistan","I'm from Pakistan"],["من باكستان","min Pakistan","From Pakistan"]]},
+  {q:["كم عمرك؟","kam 'umrak?","How old are you?"],goal:"Say you're 16",a:[["عمري ١٦ سنة","'umri sitta'ash sana","I'm 16 years old"],["عمري ستطعش سنة","'umri sitta'ash sana","I'm 16 years old"],["عمري ١٦","'umri sitta'ash","I'm 16"],["عمري ١٦ سنة","'umri 16 sana","I'm 16 years old"]]}]},
+ {id:"karak",title:"Karak Stop",icon:"☕",sub:"Order at the karak shop",turns:[
+  {q:["هلا، شنو تبي؟","hala, shinu tabi?","Hi, what do you want?"],goal:"Ask for karak, please",a:[["أبي كرك لو سمحت","abi karak law samaht","I want karak, please"],["أبي كرك","abi karak","I want karak"]]},
+  {q:["كم كوب؟","kam koob?","How many cups?"],goal:"Say two, please",a:[["اثنين لو سمحت","ithnain law samaht","Two, please"],["اثنين","ithnain","Two"]]},
+  {q:["تبي شي ثاني؟","tabi shay thaani?","Anything else?"],goal:"Say no, thanks",a:[["لا شكراً","la shukran","No, thanks"],["لا","la","No"]]},
+  {q:["الحساب عشرة ريال","il-hisaab 'ashara riyaal","That's ten riyals"],goal:"Say here you go",a:[["تفضل","tfaddal","Here you go"],["تفضل شكراً","tfaddal shukran","Here you go, thanks"]]}]},
+ {id:"lobby",title:"Game Lobby",icon:"🎮",sub:"Voice chat with a teammate",turns:[
+  {q:["يلا نلعب؟","yalla nil'ab?","Shall we play?"],goal:"Say sure, let's go",a:[["أكيد يلا","akeed yalla","Sure, let's go"],["يلا","yalla","Let's go"],["أكيد","akeed","Sure"]]},
+  {q:["إنت في أي مرحلة؟","inta fi ay marhala?","Which level are you on?"],goal:"Say you're on level five",a:[["أنا في المرحلة خمسة","ana fi l-marhala khamsa","I'm on level five"],["المرحلة خمسة","il-marhala khamsa","Level five"]]},
+  {q:["منو فاز؟","minu faaz?","Who won?"],goal:"Say you won",a:[["أنا فزت","ana fizt","I won"],["فزت","fizt","I won"]]},
+  {q:["مرة ثانية؟","marra thaanya?","Again?"],goal:"Say sure, quick",a:[["أكيد بسرعة","akeed b-sur'a","Sure, quick"],["أكيد","akeed","Sure"],["يلا","yalla","Let's go"]]}]},
+ {id:"match",title:"Matchday Chat",icon:"⚽",sub:"Talk football with a friend",turns:[
+  {q:["منو تشجع؟","minu tshajji'?","Who do you support?"],goal:"Say you support Al Annabi",a:[["أشجع العنابي","ashajji' il-'annaabi","I support Al Annabi"]]},
+  {q:["المباراة متى؟","il-mubaaraa mita?","When is the match?"],goal:"Say at eight",a:[["الساعة ثمانية","is-saa'a thamaanya","At eight"]]},
+  {q:["تبي تروح الملعب؟","tabi trooh il-mal'ab?","Do you want to go to the stadium?"],goal:"Say yes, hopefully",a:[["إي إن شاء الله","ee in shaa allah","Yes, hopefully"],["إي إن شاء الله","ee inshallah","Yes, hopefully"],["إن شاء الله","inshallah","Hopefully"],["إي أكيد","ee akeed","Yes, sure"]]},
+  {q:["منو فاز أمس؟","minu faaz ams?","Who won yesterday?"],goal:"Say our team won",a:[["فريقنا فاز","fareegna faaz","Our team won"]]}]},
+ {id:"plans",title:"Weekend Plans",icon:"🗓️",sub:"Make plans with a friend",turns:[
+  {q:["شنو بتسوي باجر؟","shinu bitsawwi baachir?","What are you doing tomorrow?"],goal:"Say you'll go to the mall",a:[["بروح المول","barooh il-mool","I'll go to the mall"],["أروح المول","arooh il-mool","I'm going to the mall"]]},
+  {q:["نروح سوا؟","nrooh sawa?","Shall we go together?"],goal:"Say yes, come on",a:[["إي يلا","ee yalla","Yes, come on"],["يلا","yalla","Come on"],["أكيد","akeed","Sure"]]},
+  {q:["الساعة كم؟","is-saa'a kam?","What time?"],goal:"Say at five",a:[["الساعة خمسة","is-saa'a khamsa","At five"]]},
+  {q:["تمام، نشوفك باجر","tamaam, nshoofak baachir","Cool, see you tomorrow"],goal:"Say OK, see you",a:[["تمام نشوفك","tamaam nshoofak","OK, see you"],["مع السلامة","ma'a is-salaama","Bye"]]}]},
+ {id:"moodchat",title:"What's Wrong?",icon:"😐",sub:"Talk about how you feel",turns:[
+  {q:["شفيك؟","shfeek?","What's wrong?"],goal:"Say nothing's wrong",a:[["ما فيني شي","ma feeni shay","Nothing's wrong with me"]]},
+  {q:["إنت طفشان؟","inta tafshaan?","Are you bored?"],goal:"Say yes, really bored",a:[["إي طفشان وايد","ee tafshaan waayid","Yes, really bored"],["إي طفشان","ee tafshaan","Yes, bored"]]},
+  {q:["تبي نلعب؟","tabi nil'ab?","Want to play?"],goal:"Say come on",a:[["يلا","yalla","Come on"],["إي يلا","ee yalla","Yes, come on"]]},
+  {q:["الحين مستانس؟","il-heen mistaanis?","Are you having fun now?"],goal:"Say yes, really",a:[["إي وايد","ee waayid","Yes, a lot"],["إي مستانس","ee mistaanis","Yes, having fun"]]}]}
+];
 
 /* ---------- Ranks and badges ---------- */
 const RANKS=[["Rookie",0,"#8F98C2"],["Bronze",300,"#D08A4E"],["Silver",800,"#C9D3E8"],["Gold",1500,"#FFC93C"],["Platinum",2500,"#5FF0D6"],["Diamond",4000,"#6FB7FF"],["Master",6000,"#C77DFF"],["Legend",9000,"#FF5470"]];
@@ -314,7 +456,9 @@ const BADGES=[
  ["streak3","📅","3-day streak",p=>p.streak>=3],
  ["streak7","🗓️","7-day streak",p=>p.streak>=7],
  ["gold","🏆","Gold rank",p=>p.xp>=1500],
- ["allclear","👑","All clear",p=>Object.keys(p.done).length>=COURSE.length]];
+ ["allclear","👑","All clear",p=>Object.keys(p.done).length>=COURSE.length],
+ ["mic","🎤","Mic drop",p=>(p.spokenTotal||0)>=10],
+ ["chats","💬","All chats",p=>TALK.every(t=>p.talk&&p.talk[t.id])]];
 const DAILY_GOAL=60;
 const rankOf=xp=>{let i=0;RANKS.forEach((r,k)=>{if(xp>=r[1])i=k});return i};
 
@@ -341,6 +485,7 @@ function award(p,xp){
 let voice=null;
 function pickVoice(){
   const vs=(window.speechSynthesis&&speechSynthesis.getVoices())||[];
+  const want=state.settings&&state.settings.voice; if(want){const v=vs.find(v=>v.name===want);if(v){voice=v;return}}
   const pref=["ar-QA","ar-AE","ar-KW","ar-BH","ar-SA","ar-OM","ar-001","ar"];
   for(const p of pref){const v=vs.find(v=>v.lang.replace("_","-").toLowerCase().startsWith(p.toLowerCase()));if(v){voice=v;return}}
 }
@@ -353,7 +498,7 @@ function speak(text,slow){
     const busy=ss.speaking||ss.pending; if(busy)ss.cancel(); ss.resume();
     const u=new SpeechSynthesisUtterance(text.replace(/ههههه/g,"هههه"));
     if(voice){u.voice=voice;u.lang=voice.lang}else u.lang="ar-SA";
-    u.rate=slow?.6:.85; u.onend=u.onerror=()=>{if(liveU===u)liveU=null}; liveU=u;
+    u.rate=slow?Math.max(.4,rateNow()-.25):rateNow(); u.onend=u.onerror=()=>{if(liveU===u)liveU=null}; liveU=u;
     if(busy)speakTimer=setTimeout(()=>{ss.resume();ss.speak(u)},80);else ss.speak(u);
     return u;
   }catch(e){return null}
@@ -396,15 +541,169 @@ function confetti(){
     if(++f<170)requestAnimationFrame(tick);else{ctx.clearRect(0,0,cv.width,cv.height);cv.hidden=true}})();
 }
 
+
+/* ---------- Voice settings ---------- */
+const SPEEDS=[["🐢🐢 Very slow",.45],["🐢 Slow",.65],["Normal",.9]];
+function settings(){state.settings=state.settings||{speed:1,voice:""};return state.settings}
+const rateNow=()=>SPEEDS[settings().speed][1];
+function arVoices(){return ((window.speechSynthesis&&speechSynthesis.getVoices())||[]).filter(v=>v.lang.toLowerCase().startsWith("ar"))}
+/* Say a phrase one word at a time, with a pause between words. */
+function speakWords(text){
+  const ss=window.speechSynthesis;if(!ss)return;
+  const ws=text.split(/\s+/).filter(Boolean);ss.cancel();
+  ws.forEach((w,k)=>setTimeout(()=>{const u=new SpeechSynthesisUtterance(w);if(voice){u.voice=voice;u.lang=voice.lang}else u.lang="ar-SA";u.rate=Math.min(rateNow(),.6);ss.speak(u)},120+k*1100));
+}
+function speedChip(){return `<button class="chip speed" id="spd" aria-label="Change speaking speed">${SPEEDS[settings().speed][0]}</button>`}
+function wireSpeedChip(after){const b=$("#spd");if(b)b.onclick=()=>{const s=settings();s.speed=(s.speed+1)%SPEEDS.length;save();b.textContent=SPEEDS[s.speed][0];after&&after()}}
+function settingsView(back){
+  const s=settings(),vs=arVoices();
+  app.innerHTML=`<div class="lessonbar"><button class="ghost" id="x">‹ Back</button><h2 style="font-size:24px">Voice settings</h2></div>
+   <div class="sec" style="margin-top:4px">Speaking speed</div>
+   <div class="seg">${SPEEDS.map((sp,k)=>`<button class="opt ${k===s.speed?"sel":""}" data-k="${k}">${sp[0]}</button>`).join("")}</div>
+   <div class="sec">Voice</div>
+   ${vs.length?`<div class="options">${vs.map(v=>`<button class="opt ${voice&&voice.name===v.name?"sel":""}" data-v="${esc(v.name)}"><b>${esc(v.name)}</b> <span class="small">${esc(v.lang)}</span></button>`).join("")}</div>
+     <p class="note" style="text-align:left">On iPhone you can get clearer voices: Settings › Accessibility › Spoken Content › Voices › Arabic. Download one marked Enhanced, then come back here.</p>`
+   :`<p class="note" style="text-align:left">No Arabic voice found on this device yet. On iPhone: Settings › Accessibility › Spoken Content › Voices › Arabic, and download one.</p>`}
+   <div class="sec">Try it</div>
+   <div class="bigword"><button class="speaker" id="t1" aria-label="Play">${SPK}</button><div><span class="ar">صباح الخير، شلونك؟</span><span class="tr">sabaah il-khair, shlonak?</span></div></div>
+   <button class="btn wide" id="t2" style="margin-top:12px">Word by word</button>`;
+  $("#x").onclick=back;
+  app.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{s.speed=+b.dataset.k;save();settingsView(back);speak("صباح الخير، شلونك؟")});
+  app.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{s.voice=b.dataset.v;save();pickVoice();settingsView(back);speak("هلا والله")});
+  $("#t1").onclick=()=>speak("صباح الخير، شلونك؟");$("#t2").onclick=()=>speakWords("صباح الخير شلونك؟");
+}
+
+/* ---------- Answer checking: Arabic script or English letters, forgiving on spelling ---------- */
+const normAr=s=>s.replace(/[ً-ْـ]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي")
+  .replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[؟?!.,،]/g,"").replace(/\s+/g," ").trim();
+const normLat=s=>s.toLowerCase().replace(/[3]/g,"").replace(/7/g,"h").replace(/['`’‘\-?!.,]/g,"").replace(/ee/g,"i").replace(/oo/g,"u").replace(/o/g,"u").replace(/e/g,"i").replace(/(.)\1+/g,"$1").replace(/\b(il|al|el)\s*/g,"").replace(/\s+/g," ").trim();
+function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array.from({length:n+1},(_,j)=>j);
+  for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+const sim=(a,b)=>{if(!a&&!b)return 1;return 1-lev(a,b)/Math.max(a.length,b.length)};
+function bestMatch(input,answers){
+  const isAr=/[؀-ۿ]/.test(input);let best=0,which=null;
+  answers.forEach(a=>{const sc=isAr?sim(normAr(input),normAr(a[0])):sim(normLat(input),normLat(a[1]));if(sc>best){best=sc;which=a}});
+  return {score:best,answer:which};
+}
+
+/* ---------- Speech recognition (Safari on iPhone supports it; falls back to tiles and typing) ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function listenOnce(onAlts,onFail){
+  if(!SR){onFail("unsupported");return}
+  try{const r=new SR();r.lang="ar-SA";r.interimResults=false;r.maxAlternatives=5;let got=false;
+    r.onresult=e=>{got=true;onAlts([...e.results[0]].map(a=>a.transcript))};
+    r.onerror=e=>{got=true;onFail(e.error||"error")};
+    r.onend=()=>{if(!got)onFail("no-speech")};r.start()}catch(e){onFail("error")}
+}
+const micMsg=c=>c==="not-allowed"||c==="service-not-allowed"?"The mic is blocked. Allow it in Settings › Safari › Microphone, or build or type the answer.":c==="no-speech"?"Didn't hear anything. Tap the mic and speak after the beep.":"The mic isn't working here. Build or type the answer instead.";
+
+/* ---------- Talk Back mode ---------- */
+let T=null;
+function talkList(){
+  const p=P();p.talk=p.talk||{};
+  app.innerHTML=`<div class="lessonbar"><button class="ghost" id="x">‹ Back</button><h2 style="font-size:24px">Talk Back</h2><span class="spacer"></span>${speedChip()}</div>
+   <p class="muted" style="font-weight:700;margin:0 0 14px;line-height:1.45">Someone talks to you in Arabic. You answer in Arabic: say it with the mic, type it, or build it with tiles.</p>
+   <div class="levels">${TALK.map((sc,i)=>{const st=p.talk[sc.id]||0;return `<button class="lvl ${st?"done":""}" data-i="${i}"><span class="num" style="font-size:30px">${sc.icon}</span>
+     <span><small>Chat ${i+1} · ${sc.turns.length} replies</small><b>${sc.title}</b><span class="small">${sc.sub}</span></span><span class="stars">${st?"★".repeat(st)+"☆".repeat(3-st):"▶"}</span></button>`}).join("")}</div>`;
+  $("#x").onclick=hub;wireSpeedChip();
+  app.querySelectorAll(".lvl").forEach(b=>b.onclick=()=>talkStart(+b.dataset.i));
+}
+function talkStart(i){T={i,sc:TALK[i],t:0,xp:0,misses:0,spoken:0,tries:0};talkTurn()}
+function talkTurn(){
+  const sc=T.sc,turn=sc.turns[T.t],model=turn.a[0],words=model[0].split(" "),trs=model[1].split(" ");
+  const tilesSrc=words.map((w,k)=>[w,trs.length===words.length?trs[k]:""]);
+  const others=[];TALK.forEach(s=>s.turns.forEach(x=>x.a[0][0].split(" ").forEach((w,k)=>{const tr=x.a[0][1].split(" ");if(!words.includes(w)&&!others.some(o=>o[0]===w))others.push([w,tr.length===x.a[0][0].split(" ").length?tr[k]:""])})));
+  const tiles=shuffle([...tilesSrc,...shuffle(others).slice(0,3)]);T.tries=0;
+  app.innerHTML=`<div class="lessonbar"><button class="ghost" id="quit" aria-label="Quit">✕</button><div class="progress"><i style="width:${Math.round(T.t/sc.turns.length*100)}%"></i></div>${speedChip()}</div>
+   <div class="stage">
+    <div class="kind">${sc.icon} ${sc.title} · ${T.t+1}/${sc.turns.length}</div>
+    <div class="bubble them"><div class="bigrow"><button class="speaker" id="say" aria-label="Play">${SPK}</button><div><span class="ar">${esc(turn.q[0])}</span><span class="tr">${esc(turn.q[1])}</span></div></div>
+     <div class="bubtools"><button class="ghost" id="wbw">🔤 Word by word</button><button class="ghost" id="en">Show English</button></div><div class="en-line" id="enl" hidden>"${esc(turn.q[2])}"</div></div>
+    <div class="goal">🎯 Your reply: <b>${esc(turn.goal)}</b></div>
+    <div class="answerbox">
+     ${SR?`<button class="btn mic" id="mic">🎤 Say it</button>`:""}
+     <div class="typerow"><input class="typein" id="typed" placeholder="Type in Arabic or English letters" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn" id="send" aria-label="Send">➤</button></div>
+     <div class="kind" style="text-align:center">or build it</div>
+     <div class="tray" id="tray"></div>
+     <div class="bank" id="bank">${tiles.map((t,k)=>`<button class="tile" data-k="${k}"><span class="ar">${esc(t[0])}</span>${t[1]?`<span class="tr">${esc(t[1])}</span>`:""}</button>`).join("")}</div>
+     <button class="btn wide" id="check" disabled>Check</button>
+     <button class="ghost" id="hint">💡 Show me the answer</button>
+     <p class="small" id="msg" aria-live="polite" style="text-align:center;margin:0"></p>
+    </div></div>`;
+  const say=()=>speak(turn.q[0]);setTimeout(say,300);
+  $("#say").onclick=say;$("#wbw").onclick=()=>speakWords(turn.q[0]);
+  $("#en").onclick=()=>{$("#enl").hidden=false;$("#en").remove()};
+  $("#quit").onclick=talkList;wireSpeedChip(say);
+  const ans=[];
+  const redraw=()=>{$("#tray").innerHTML=ans.map((k,j)=>`<button class="tile" data-j="${j}"><span class="ar">${esc(tiles[k][0])}</span>${tiles[k][1]?`<span class="tr">${esc(tiles[k][1])}</span>`:""}</button>`).join("");
+    app.querySelectorAll("#bank .tile").forEach(b=>b.classList.toggle("used",ans.includes(+b.dataset.k)));
+    app.querySelectorAll("#tray .tile").forEach(b=>b.onclick=()=>{ans.splice(+b.dataset.j,1);redraw()});$("#check").disabled=!ans.length};
+  app.querySelectorAll("#bank .tile").forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(ans.includes(k))return;ans.push(k);speak(tiles[k][0]);redraw()});
+  $("#check").onclick=()=>judge(ans.map(k=>tiles[k][0]).join(" "),"tiles");
+  const send=()=>{const v=$("#typed").value.trim();if(v)judge(v,"typed")};
+  $("#send").onclick=send;$("#typed").onkeydown=e=>{if(e.key==="Enter")send()};
+  $("#hint").onclick=()=>{T.misses++;showAnswer(false)};
+  const mic=$("#mic");
+  if(mic)mic.onclick=()=>{if(window.speechSynthesis)speechSynthesis.cancel();mic.disabled=true;mic.textContent="🎙️ Listening…";$("#msg").textContent="";
+    listenOnce(alts=>{mic.disabled=false;mic.textContent="🎤 Say it";let best={score:0};alts.forEach(a=>{const m=bestMatch(a,turn.a);if(m.score>best.score)best={...m,heard:a}});
+        judge(best.heard||alts[0],"spoken")},
+      code=>{mic.disabled=false;mic.textContent="🎤 Say it";$("#msg").textContent=micMsg(code)})};
+  function judge(input,how){
+    let m=bestMatch(input,turn.a),ok=m.score>=(how==="spoken"?.6:.75);
+    if(how==="tiles"){const hit=turn.a.find(a=>normAr(a[0])===normAr(input));ok=!!hit;m={score:ok?1:0,answer:hit}}
+    if(ok){let g=10+(T.tries===0?5:0)+(how==="spoken"?10:how==="typed"?5:0);T.xp+=g;if(how==="spoken")T.spoken++;blip(true);
+      popText(how==="spoken"?`Spoken! +${g}`:`+${g} XP`);showAnswer(true,input,m.answer,g,how)}
+    else{T.tries++;T.misses++;blip(false);$(".answerbox").classList.add("shake");setTimeout(()=>$(".answerbox")&&$(".answerbox").classList.remove("shake"),400);
+      $("#msg").innerHTML=how==="spoken"?`I heard: <span class="ar">${esc(input)}</span>. Try again, a bit slower.`:"Not quite. Try again, or tap 💡 for the answer.";
+      if(T.tries>=3)showAnswer(false)}
+  }
+  function showAnswer(ok,input,matched,g,how){
+    const a=matched||model;
+    $(".answerbox").innerHTML=`<div class="bubble me ${ok?"":"miss"}"><div class="kind" style="color:inherit">${ok?(how==="spoken"?"You said it! +"+g+" XP":"Correct! +"+g+" XP"):"Say it like this"}</div>
+      <div class="bigrow"><button class="speaker" id="sa" aria-label="Play">${SPK}</button><div><span class="ar">${esc(a[0])}</span><span class="tr">${esc(a[1])}</span></div></div>
+      <div class="en-line">"${esc(a[2])}"</div><div class="bubtools"><button class="ghost" id="wbw2">🔤 Word by word</button></div></div>
+      ${!ok&&SR?`<p class="small" style="text-align:center;margin:0">Say it out loud a couple of times before you go on.</p>`:""}
+      <button class="btn wide ${ok?"good":"gold"}" id="next">${T.t+1<T.sc.turns.length?"Next":"Finish"}</button>`;
+    speak(a[0]);$("#sa").onclick=()=>speak(a[0]);$("#wbw2").onclick=()=>speakWords(a[0]);
+    $("#next").onclick=()=>{T.t++;T.t<T.sc.turns.length?talkTurn():talkEnd()};
+  }
+}
+function talkEnd(){
+  const p=P();p.talk=p.talk||{};const n=T.sc.turns.length,stars=T.misses===0?3:T.misses<=2?2:1;
+  const first=!p.talk[T.sc.id];p.talk[T.sc.id]=Math.max(p.talk[T.sc.id]||0,stars);
+  const bonus=(first?30:5)+(stars===3?20:0);T.xp+=bonus;p.spokenTotal=(p.spokenTotal||0)+T.spoken;
+  const news=award(p,T.xp);
+  app.innerHTML=`<div class="finish"><div class="kind">${T.sc.icon} ${T.sc.title} complete</div><h2>${stars===3?"Fluent!":stars===2?"Nice chat!":"Done!"}</h2>
+   <div class="stars">${"★".repeat(stars)}${"☆".repeat(3-stars)}</div>
+   <div class="tiles"><div class="stat"><small>XP</small><b style="color:var(--gold)">+${T.xp}</b></div><div class="stat"><small>Replies</small><b>${n}</b></div><div class="stat"><small>Spoken</small><b>${T.spoken}</b></div></div>
+   <button class="btn gold wide" id="nx">${TALK[T.i+1]?"Next chat":"Back"}</button><button class="ghost" id="again">Do this chat again</button></div>`;
+  confetti();fanfare();toasts(news);
+  $("#nx").onclick=()=>TALK[T.i+1]?talkStart(T.i+1):talkList();$("#again").onclick=()=>talkStart(T.i);
+}
+
+/* ---------- Word bank: every word, searchable, tap to hear ---------- */
+function wordBank(){
+  app.innerHTML=`<div class="lessonbar"><button class="ghost" id="x">‹ Back</button><h2 style="font-size:24px">Word bank</h2><span class="spacer"></span>${speedChip()}</div>
+   <input class="typein" id="q" placeholder="Search English or Arabic" autocomplete="off" autocapitalize="off" style="font-size:18px;padding:12px">
+   <div id="wb" style="display:grid;gap:8px;margin-top:12px"></div>`;
+  $("#x").onclick=hub;wireSpeedChip();
+  const draw=q=>{q=q.trim().toLowerCase();
+    $("#wb").innerHTML=COURSE.map(c=>{const ws=c.words.filter(w=>!q||w[2].toLowerCase().includes(q)||w[1].toLowerCase().includes(q)||normAr(w[0]).includes(normAr(q)));
+      return ws.length?`<div class="sec" style="margin:14px 0 4px">${c.track==="daily"?"Daily Life":"Level "+(COURSE.indexOf(c)+1)} · ${esc(c.title)}</div>`+ws.map(w=>`<div class="wbrow"><button class="wlplay" data-s="${esc(w[0])}"><span class="en">${esc(w[2])}</span><span class="tr">${esc(w[1])}</span><span class="ar">${esc(w[0])}</span></button>${w[0].includes(" ")?`<button class="ghost wbw" data-s="${esc(w[0])}" aria-label="Word by word">🔤</button>`:""}</div>`).join(""):""}).join("")||`<p class="note">No match.</p>`;
+    app.querySelectorAll(".wlplay").forEach(b=>b.onclick=()=>speak(b.dataset.s));
+    app.querySelectorAll(".wbw").forEach(b=>b.onclick=()=>speakWords(b.dataset.s));};
+  draw("");$("#q").oninput=e=>draw(e.target.value);
+}
+
 /* ---------- Start screen ---------- */
 function home(){
   state.active=null;save();
   app.innerHTML=`<div class="hero"><div class="logo"><span class="y">Yalla!</span><small>Gulf Arabic</small></div>
     <div class="logo-ar">يلا نتعلم خليجي</div>
-    <p class="muted" style="margin:0;font-weight:700;font-size:18px">Arabic the way Qatar speaks it. 10 levels, ranks to climb, and a 60-second Blitz to beat your high score.</p></div>
+    <p class="muted" style="margin:0;font-weight:700;font-size:18px">Arabic the way Qatar speaks it. 16 levels, Talk Back chats where you answer in Arabic, ranks to climb, and a 60-second Blitz.</p></div>
    <div class="players">${state.players.map((p,i)=>`<div class="player" role="button" tabindex="0" data-i="${i}">
      ${rankBadge(rankOf(p.xp))}<span class="name">${esc(p.name)}</span>
-     <span class="stats"><span>${RANKS[rankOf(p.xp)][0]}</span><span>🔥 ${streakOf(p)}</span><span>⚡ ${p.xp} XP</span><span>🎯 ${Object.keys(p.done).length}/10</span></span>
+     <span class="stats"><span>${RANKS[rankOf(p.xp)][0]}</span><span>🔥 ${streakOf(p)}</span><span>⚡ ${p.xp} XP</span><span>🎯 ${Object.keys(p.done).length}/${COURSE.length}</span></span>
      <button class="ghost rename" data-r="${i}">Change name</button></div>`).join("")}
      ${state.players.length<4?'<button class="addp" id="addp">+ Add another player</button>':""}</div>
    <div style="display:grid;justify-items:center;gap:6px;margin-top:18px"><button class="ghost" id="snd">🔊 Test sound</button><p class="note" id="sndout" style="margin:0" aria-live="polite"></p></div>
@@ -426,29 +725,40 @@ function nameView(i){
 }
 
 /* ---------- Hub: rank, daily goal, blitz, levels, badges ---------- */
-const unlocked=(p,i)=>i===0||!!p.done[COURSE[i-1].id];
+const trackIdx=i=>COURSE.filter((c,k)=>k<i&&c.track===COURSE[i].track).length;
+const prevInTrack=i=>{for(let k=i-1;k>=0;k--)if(COURSE[k].track===COURSE[i].track)return k;return -1};
+const nextInTrack=i=>{for(let k=i+1;k<COURSE.length;k++)if(COURSE[k].track===COURSE[i].track)return k;return -1};
+const unlocked=(p,i)=>{const k=prevInTrack(i);return k<0||!!p.done[COURSE[k].id]};
 function hub(){
-  const p=P(),ri=rankOf(p.xp),next=RANKS[ri+1],cur=COURSE.findIndex(c=>!p.done[c.id]);
+  const p=P(),ri=rankOf(p.xp),next=RANKS[ri+1];p.talk=p.talk||{};
   const pct=next?Math.round((p.xp-RANKS[ri][1])/(next[1]-RANKS[ri][1])*100):100;
-  const dx=dayXP(p),blitzOpen=Object.keys(p.done).length>0;
+  const dx=dayXP(p),blitzOpen=Object.keys(p.done).length>0,talkDone=TALK.filter(t=>p.talk[t.id]).length;
+  const daily=COURSE.filter(c=>c.track==="daily").flatMap(c=>c.words),dayN=Math.floor(new Date(today())/864e5),wod=daily[dayN%daily.length];
+  const lvlList=track=>{const idx=COURSE.map((c,i)=>i).filter(i=>COURSE[i].track===track),cur=idx.find(i=>!p.done[COURSE[i].id]);
+    return `<div class="levels">${idx.map(i=>{const c=COURSE[i],done=p.done[c.id],lock=!unlocked(p,i),n=trackIdx(i)+1;
+     return `<button class="lvl ${done?"done":""} ${lock?"locked":""} ${i===cur?"current":""}" data-i="${i}" ${lock?'aria-disabled="true"':""}>
+      <span class="num">${lock?"🔒":(track==="daily"?"D"+n:n)}</span>
+      <span><small>${track==="daily"?"Daily "+n:"Level "+n} · ${c.sub}</small><b>${c.title}</b><span class="ar">${c.ar}</span></span>
+      <span class="stars">${done?"★".repeat(done)+"☆".repeat(3-done):i===cur?"▶":""}</span></button>`}).join("")}</div>`};
   app.innerHTML=`<div class="top"><button class="ghost" id="back" aria-label="Switch player">‹ ${esc(p.name)}</button><span class="spacer"></span>
-    <span class="chip fire">🔥 ${streakOf(p)}</span><span class="chip xp">⚡ ${p.xp}</span></div>
+    <button class="chip" id="set" aria-label="Voice settings">🔊</button><span class="chip fire">🔥 ${streakOf(p)}</span><span class="chip xp">⚡ ${p.xp}</span></div>
    <div class="rankcard">${rankBadge(ri)}<span class="rk" style="color:${RANKS[ri][2]}">${RANKS[ri][0]}</span>
      <div class="bar"><i style="width:${pct}%"></i></div>
      <span class="small">${next?`${next[1]-p.xp} XP to ${next[0]}`:"Max rank. Absolute legend."}</span></div>
    <div class="daily"><span style="font-size:24px">${dx>=DAILY_GOAL?"✅":"🎯"}</span><div style="flex:1;display:grid;gap:6px"><span class="small">Daily goal: ${Math.min(dx,DAILY_GOAL)}/${DAILY_GOAL} XP</span><div class="bar gold"><i style="width:${Math.min(100,dx/DAILY_GOAL*100)}%"></i></div></div></div>
+   <button class="wod" id="wod"><span class="small">Word of the day · tap to hear</span><span class="wodrow"><span class="ar">${esc(wod[0])}</span><span><span class="tr">${esc(wod[1])}</span><br><b>${esc(wod[2])}</b></span></span></button>
+   <button class="blitzcard talkcard" id="talk"><span><b>Talk Back</b></span><span class="big">💬</span>
+     <span style="font-weight:700;opacity:.9">Answer in Arabic. ${talkDone}/${TALK.length} chats done</span></button>
    <button class="blitzcard ${blitzOpen?"":"locked"}" id="blitz"><span><b>Blitz</b></span><span class="big">${blitzOpen?"⚡":"🔒"}</span>
-     <span style="font-weight:700;opacity:.9">${blitzOpen?`60 seconds. Best: ${p.blitzBest}`:"Clear level 1 to unlock"}</span></button>
-   <div class="sec">Levels</div>
-   <div class="levels">${COURSE.map((c,i)=>{const done=p.done[c.id],lock=!unlocked(p,i);
-     return `<button class="lvl ${done?"done":""} ${lock?"locked":""} ${i===cur?"current":""}" data-i="${i}" ${lock?'aria-disabled="true"':""}>
-      <span class="num">${lock?"🔒":i+1}</span>
-      <span><small>Level ${i+1} · ${c.sub}</small><b>${c.title}</b><span class="ar">${c.ar}</span></span>
-      <span class="stars">${done?"★".repeat(done)+"☆".repeat(3-done):i===cur?"▶":""}</span></button>`}).join("")}</div>
+     <span style="font-weight:700;opacity:.9">${blitzOpen?`60 seconds. Best: ${p.blitzBest}`:"Clear any level to unlock"}</span></button>
+   <div class="sec">Main quest</div>${lvlList("main")}
+   <div class="sec">Daily Life · everyday Gulf words</div>${lvlList("daily")}
+   <button class="btn wide" id="bank" style="margin-top:18px">📖 Word bank</button>
    <div class="sec">Badges</div>
    <div class="badges">${BADGES.map(([id,ic,label])=>`<div class="bdg ${p.badges[id]?"on":""}"><i>${ic}</i>${label}</div>`).join("")}</div>
-   <p class="note">Each level gives up to 3 stars. Replay levels any time to farm XP.</p>`;
-  $("#back").onclick=home;
+   <p class="note">Main quest and Daily Life unlock separately, so you can start either. Too fast? Tap 🔊 to slow the voice down.</p>`;
+  $("#back").onclick=home;$("#set").onclick=()=>settingsView(hub);$("#bank").onclick=wordBank;$("#talk").onclick=talkList;
+  $("#wod").onclick=()=>speak(wod[0],true);
   $("#blitz").onclick=()=>{if(blitzOpen)blitzIntro();else{$("#blitz").classList.add("shake");setTimeout(()=>$("#blitz").classList.remove("shake"),400)}};
   app.querySelectorAll(".lvl").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(unlocked(p,i))startLesson(i);else{b.classList.add("shake");setTimeout(()=>b.classList.remove("shake"),400)}});
 }
@@ -464,10 +774,10 @@ function buildSteps(c){
 function startLesson(i){const c=COURSE[i];S={i,c,steps:buildSteps(c),pos:0,right:0,wrong:0,combo:0,best:0,xp:0,fast:0,retried:new Set(),t0:0};step()}
 function shell(inner,canCheck){
   const pct=Math.round(S.pos/S.steps.length*100);
-  app.innerHTML=`<div class="lessonbar"><button class="ghost" id="quit" aria-label="Quit level">✕</button><div class="progress"><i style="width:${pct}%"></i></div><span class="combo-chip">${S.combo>=2?"x"+S.combo:""}</span></div>
+  app.innerHTML=`<div class="lessonbar"><button class="ghost" id="quit" aria-label="Quit level">✕</button><div class="progress"><i style="width:${pct}%"></i></div><span class="combo-chip">${S.combo>=2?"x"+S.combo:""}</span>${speedChip()}</div>
     <div class="stage" id="stage">${inner}</div>
     <div class="footer" id="foot"><div id="verdict" hidden></div><button class="btn wide" id="check" ${canCheck?"":"disabled"}>Check</button></div>`;
-  $("#quit").onclick=quitView; S.t0=Date.now();
+  $("#quit").onclick=quitView; S.t0=Date.now(); wireSpeedChip();
 }
 function quitView(){
   app.innerHTML=`<div class="finish"><h2>Quit level?</h2><p class="muted" style="font-weight:700">You'll lose the XP from this run.</p>
@@ -482,7 +792,7 @@ function step(){
 }
 function stepTip(){
   const c=S.c;
-  shell(`<div class="kind">Level ${S.i+1} briefing</div><h2 class="prompt">${c.title}</h2>
+  shell(`<div class="kind">${S.c.track==="daily"?"Daily Life":"Level "+(S.i+1)} briefing</div><h2 class="prompt">${c.title}</h2>
    <div class="tip"><span class="flag">${c.tip.h}</span><ul>${c.tip.items.map(x=>`<li>${x}</li>`).join("")}</ul></div>
    <div class="kind" style="margin-top:4px">New words · tap to hear</div>
    <div class="wordlist">${c.words.map((w,k)=>`<button class="wl" data-k="${k}"><span class="en">${esc(w[2])}</span><span class="tr">${esc(w[1])}</span><span class="ar">${esc(w[0])}</span></button>`).join("")}</div>`,true);
@@ -493,12 +803,13 @@ function stepChoice(st){
   const w=st.w,opts=shuffle([w,...distract(w,3)]);
   let head;
   if(st.t==="meaning") head=`<div class="kind">What does this mean?</div><div class="bigword"><button class="speaker" id="say" aria-label="Play">${SPK}</button><div>${arw(w)}</div></div>`;
-  else if(st.t==="listen") head=`<div class="kind">Listen. What does it mean?</div><button class="speaker big" id="say" aria-label="Play">${SPK}</button><button class="ghost" id="slow" style="align-self:center">🐢 Slower</button>`;
+  else if(st.t==="listen") head=`<div class="kind">Listen. What does it mean?</div><button class="speaker big" id="say" aria-label="Play">${SPK}</button><div style="display:flex;gap:8px;justify-content:center"><button class="ghost" id="slow">🐢 Extra slow</button>${st.w[0].includes(" ")?'<button class="ghost" id="wbw">🔤 Word by word</button>':""}</div>`;
   else head=`<div class="kind">Pick the Arabic</div><h2 class="prompt">"${esc(w[2])}"</h2>`;
   const body=opts.map((o,k)=>`<button class="opt" data-k="${k}">${st.t==="reverse"?arw(o):esc(o[2])}</button>`).join("");
   shell(head+`<div class="options">${body}</div>`,false);
   if(st.t!=="reverse"){$("#say").onclick=()=>speak(w[0]);setTimeout(()=>speak(w[0]),250)}
-  const sl=$("#slow"); if(sl) sl.onclick=()=>speak(w[0],true);
+  if(st.t==="meaning"&&w[0].includes(" ")){$(".bigword").insertAdjacentHTML("afterend",'<button class="ghost" id="wbw" style="align-self:flex-end">🔤 Word by word</button>');$("#wbw").onclick=()=>speakWords(w[0])}
+  const sl=$("#slow"); if(sl) sl.onclick=()=>speak(w[0],true); const wb=$("#wbw"); if(wb&&st.t==="listen") wb.onclick=()=>speakWords(w[0]);
   let sel=null;
   app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
     app.querySelectorAll(".opt").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");sel=opts[+b.dataset.k];
@@ -559,15 +870,15 @@ function finish(){
   const stars=S.wrong===0?3:S.wrong<=2?2:1,prev=p.done[c.id]||0,first=!prev;
   const bonus=(first?50:10)+(stars===3?25:0);S.xp+=bonus;
   p.done[c.id]=Math.max(prev,stars);p.bestCombo=Math.max(p.bestCombo,S.best);
-  const news=award(p,S.xp);const nextLvl=COURSE[S.i+1];
-  app.innerHTML=`<div class="finish"><div class="kind">Level ${S.i+1} complete</div><h2>${stars===3?"Flawless!":stars===2?"Great run!":"Cleared!"}</h2>
+  const news=award(p,S.xp);const ni=nextInTrack(S.i),nextLvl=ni>=0?COURSE[ni]:null;
+  app.innerHTML=`<div class="finish"><div class="kind">${esc(S.c.title)} complete</div><h2>${stars===3?"Flawless!":stars===2?"Great run!":"Cleared!"}</h2>
    <div class="stars">${"★".repeat(stars)}${"☆".repeat(3-stars)}</div>
    <div class="tiles"><div class="stat"><small>XP</small><b style="color:var(--gold)">+${S.xp}</b></div><div class="stat"><small>Accuracy</small><b>${acc}%</b></div><div class="stat"><small>Best combo</small><b>${S.best}</b></div></div>
-   ${first&&nextLvl?`<div class="unlock">🔓 Unlocked: Level ${S.i+2} · ${nextLvl.title}</div>`:""}
-   ${first&&S.i===0?`<div class="unlock">⚡ Blitz mode unlocked</div>`:""}
+   ${first&&nextLvl?`<div class="unlock">🔓 Unlocked: ${nextLvl.title}</div>`:""}
+   ${first&&Object.keys(p.done).length===1?`<div class="unlock">⚡ Blitz mode unlocked</div>`:""}
    <button class="btn gold wide" id="next">${nextLvl&&first?"Next level":"Continue"}</button><button class="ghost" id="again">Replay level</button></div>`;
   confetti();fanfare();toasts(news);
-  $("#next").onclick=()=>nextLvl&&first?startLesson(S.i+1):hub();$("#again").onclick=()=>startLesson(S.i);
+  $("#next").onclick=()=>nextLvl&&first?startLesson(ni):hub();$("#again").onclick=()=>startLesson(S.i);
 }
 
 /* ---------- Blitz: 60-second timed challenge on words from cleared levels ---------- */
